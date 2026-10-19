@@ -1,0 +1,897 @@
+******************************************************************************
+             TMS320C2000 Linker PC v22.6.0                     
+******************************************************************************
+>> Linked Sun Sep 27 20:05:45 2026
+
+OUTPUT FILE NAME:   <NDT_AUXILIARY.out>
+ENTRY POINT SYMBOL: "code_start"  address: 00080000
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  BOOT_RSVD             00000002   00000126  00000000  00000126  RWIX
+  RAMM0                 00000128   000002d8  00000158  00000180  RWIX
+  RAMM1                 00000400   000003f8  00000200  000001f8  RWIX
+  RAMLS4567             0000a000   00002000  00001c0c  000003f4  RWIX
+  RAMGS0                0000c000   000007f8  00000690  00000168  RWIX
+  BEGIN                 00080000   00000002  00000002  00000000  RWIX
+  FLASH_BANK0_SEC0      00080002   00000ffe  00000ff8  00000006  RWIX
+  FLASH_BANK0_SEC1      00081000   00001000  00000fff  00000001  RWIX
+  FLASH_BANK0_SEC2      00082000   00001000  00001000  00000000  RWIX
+  FLASH_BANK0_SEC3      00083000   00001000  0000013f  00000ec1  RWIX
+  FLASH_BANK0_SEC4      00084000   00001000  00000000  00001000  RWIX
+  FLASH_BANK0_SEC5      00085000   00001000  00000000  00001000  RWIX
+  FLASH_BANK0_SEC6      00086000   00001000  00000000  00001000  RWIX
+  FLASH_BANK0_SEC7      00087000   00001000  00000000  00001000  RWIX
+  FLASH_BANK0_SEC8      00088000   00001000  00000028  00000fd8  RWIX
+  FLASH_BANK0_SEC9      00089000   00001000  00000158  00000ea8  RWIX
+  FLASH_BANK0_SEC10     0008a000   00001000  0000070b  000008f5  RWIX
+  FLASH_BANK0_SEC11     0008b000   00001000  00000000  00001000  RWIX
+  FLASH_BANK0_SEC12     0008c000   00001000  00000000  00001000  RWIX
+  FLASH_BANK0_SEC13     0008d000   00001000  00000000  00001000  RWIX
+  FLASH_BANK0_SEC14     0008e000   00001000  00000000  00001000  RWIX
+  FLASH_BANK0_SEC15     0008f000   00000ff8  00000000  00000ff8  RWIX
+  BOOTROM               003f0000   00008000  00000000  00008000  RWIX
+  BOOTROM_EXT           003f8000   00007fc0  00000000  00007fc0  RWIX
+  RESET                 003fffc0   00000002  00000000  00000002  RWIX
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.stack     0    00000400    00000200     UNINITIALIZED
+                  00000400    00000200     --HOLE--
+
+.bss       0    0000a000    00001ad2     UNINITIALIZED
+                  0000a000    00001a00     ndt_acq.obj (.bss:g_pool)
+                  0000ba00    0000007c     ndt_init.obj (.bss)
+                  0000ba7c    00000004     --HOLE--
+                  0000ba80    00000019     ndt_acq.obj (.bss)
+                  0000ba99    00000001     --HOLE--
+                  0000ba9a    00000016     ndt_sm.obj (.bss)
+                  0000bab0    00000010     ndt_sm.obj (.bss:s_queue)
+                  0000bac0    00000012     ndt_i2cb.obj (.bss)
+
+codestart 
+*          0    00080000    00000002     
+                  00080000    00000002     f28002x_codestartbranch.obj (codestart)
+
+.cinit     0    00088000    00000028     
+                  00088000    0000000e     (.cinit..data.load) [load image, compression = lzss]
+                  0008800e    00000006     (__TI_handler_table)
+                  00088014    00000004     (.cinit..bss.load) [load image, compression = zero_init]
+                  00088018    00000004     (.cinit.ramgs0.load) [load image, compression = zero_init]
+                  0008801c    0000000c     (__TI_cinit_table)
+
+.reset     0    003fffc0    00000000     DSECT
+
+.TI.ramfunc 
+*          0    00089000    00000158     RUN ADDR = 00000128
+                  00089000    0000010a     ndt_acq.obj (.TI.ramfunc:ndt_blockISR)
+                  0008910a    0000004a     ndt_init.obj (.TI.ramfunc:NDT_burst)
+                  00089154    00000004     driverlib.lib : sysctl.obj (.TI.ramfunc)
+
+.init_array 
+*          0    00088000    00000000     UNINITIALIZED
+
+.sysmem    0    0000bad2    00000100     UNINITIALIZED
+                  0000bad2    00000004     rts2800_fpu32_eabi.lib : memory.c.obj (.sysmem)
+                  0000bad6    000000fc     --HOLE--
+
+.data      0    0000bbd2    0000003a     UNINITIALIZED
+                  0000bbd2    00000010     ndt_init.obj (.data:g_hdrStream)
+                  0000bbe2    00000008     ndt_sm.obj (.data)
+                  0000bbea    00000006     main.obj (.data)
+                  0000bbf0    00000006     ndt_i2cb.obj (.data)
+                  0000bbf6    00000006     rts2800_fpu32_eabi.lib : exit.c.obj (.data)
+                  0000bbfc    00000005     ndt_init.obj (.data:g_voltBuf)
+                  0000bc01    00000001     --HOLE--
+                  0000bc02    00000004     ndt_init.obj (.data)
+                  0000bc06    00000002     rts2800_fpu32_eabi.lib : _lock.c.obj (.data:_lock)
+                  0000bc08    00000002                            : _lock.c.obj (.data:_unlock)
+                  0000bc0a    00000002     ndt_i2cb.obj (.data:s_par)
+
+.const     0    0008a000    0000070b     
+                  0008a000    00000101     ndt_init.obj (.const:.string)
+                  0008a101    00000001     --HOLE-- [fill = 0]
+                  0008a102    000000be     board.obj (.const:.string)
+                  0008a1c0    000000bb     ndt_acq.obj (.const:.string)
+                  0008a27b    00000001     --HOLE-- [fill = 0]
+                  0008a27c    0000009a     driverlib.lib : sysctl.obj (.const:.string)
+                  0008a316    00000098                   : gpio.obj (.const:.string)
+                  0008a3ae    00000097                   : dma.obj (.const:.string)
+                  0008a445    00000001     --HOLE-- [fill = 0]
+                  0008a446    00000083     main.obj (.const:.string)
+                  0008a4c9    00000001     --HOLE-- [fill = 0]
+                  0008a4ca    00000055     device.obj (.const:.string)
+                  0008a51f    00000001     --HOLE-- [fill = 0]
+                  0008a520    00000016     main.obj (.const)
+                  0008a536    00000009     ndt_i2cb.obj (.const:k_paramLen)
+                  0008a53f    00000001     --HOLE-- [fill = 0]
+                  0008a540    00000054     ndt_init.obj (.const)
+                  0008a594    00000050     driverlib.lib : cputimer.obj (.const:.string)
+                  0008a5e4    0000004b                   : adc.obj (.const:.string)
+                  0008a62f    00000001     --HOLE-- [fill = 0]
+                  0008a630    0000004b                   : i2c.obj (.const:.string)
+                  0008a67b    00000001     --HOLE-- [fill = 0]
+                  0008a67c    0000003e     i2ca_eeprom.obj (.const:.string)
+                  0008a6ba    0000003e     ndt_i2cb.obj (.const:.string)
+                  0008a6f8    00000005     ndt_init.obj (.const:g_tapExpected)
+                  0008a6fd    00000005     ndt_init.obj (.const:g_tapOkBit)
+                  0008a702    00000005     ndt_init.obj (.const:g_tapSoc)
+                  0008a707    00000004     ndt_acq.obj (.const:g_ppb)
+
+ramgs0     0    0000c000    00000690     UNINITIALIZED
+                  0000c000    00000690     ndt_acq.obj (ramgs0)
+
+.text.1    0    00080008    00000ff8     
+                  00080008    000001b4     board.obj (.text:myADCA_init)
+                  000801bc    00000165     board.obj (.text:myADCC_init)
+                  00080321    00000153     board.obj (.text:PinMux_init)
+                  00080474    00000139     ndt_store.obj (.text:ndt_store_save)
+                  000805ad    00000123     driverlib.lib : sysctl.obj (.text:SysCtl_setClock)
+                  000806d0    000000fe                   : sysctl.obj (.text:SysCtl_isPLLValid)
+                  000807ce    000000dd     ndt_i2cb.obj (.text:INT_myI2CB_ISR)
+                  000808ab    000000c2     i2ca_eeprom.obj (.text:i2ca_ep_write_read)
+                  0008096d    0000009d     driverlib.lib : dma.obj (.text:DMA_configMode)
+                  00080a0a    0000009d     ndt_acq.obj (.text:ndt_appendFromRing)
+                  00080aa7    0000009c     rts2800_fpu32_eabi.lib : fd_add28.asm.obj (.text)
+                  00080b43    0000009b     ndt_acq.obj (.text:NDT_acqRun)
+                  00080bde    0000009a     device.obj (.text:Device_enableAllPeripherals)
+                  00080c78    0000008e     ndt_store.obj (.text:ndt_store_hdr_to_stream)
+                  00080d06    0000008b     rts2800_fpu32_eabi.lib : fd_div28.asm.obj (.text)
+                  00080d91    00000088                            : fs_div28.asm.obj (.text)
+                  00080e19    00000080     ndt_store.obj (.text:read_hdr)
+                  00080e99    0000007f     i2ca_eeprom.obj (.text:i2ca_ep_write)
+                  00080f18    0000007e     ndt_store.obj (.text:ndt_store_load)
+                  00080f96    00000069     ndt_i2cb.obj (.text:apply_command)
+                  00080fff    00000001     rts2800_fpu32_eabi.lib : startup.c.obj (.text)
+
+.text.2    0    00081000    00000fff     
+                  00081000    0000007b     max14808.obj (.text:max14808_init)
+                  0008107b    00000079     ndt_init.obj (.text:ndt_initTimers)
+                  000810f4    00000075     ndt_init.obj (.text:EPWM_setADCTriggerSource)
+                  00081169    00000073     driverlib.lib : sysctl.obj (.text:DCC_setCounterSeeds)
+                  000811dc    0000006f     main.obj (.text:hook_fire_and_capture)
+                  0008124b    00000065     driverlib.lib : sysctl.obj (.text:SysCtl_getClock)
+                  000812b0    00000064                   : i2c.obj (.text:I2C_initController)
+                  00081314    00000064     ndt_sm.obj (.text:ndt_sm_step)
+                  00081378    0000005c     driverlib.lib : adc.obj (.text:ADC_setPPBTripLimits)
+                  000813d4    0000005b     m24m01e.obj (.text:m24m01e_read)
+                  0008142f    00000057     ndt_sm.obj (.text:step_idle)
+                  00081486    00000052     driverlib.lib : gpio.obj (.text:GPIO_setPadConfig)
+                  000814d8    00000052     m24m01e.obj (.text:m24m01e_write)
+                  0008152a    0000004a     board.obj (.text:myI2CA_init)
+                  00081574    00000049     board.obj (.text:myI2CB_init)
+                  000815bd    00000048     m24m01e.obj (.text:write_page_chunk)
+                  00081605    00000047     driverlib.lib : sysctl.obj (.text:SysCtl_selectOscSource)
+                  0008164c    00000046     board.obj (.text:ADC_setupSOC)
+                  00081692    00000046     driverlib.lib : dma.obj (.text:DMA_configWrap)
+                  000816d8    00000046                   : gpio.obj (.text:GPIO_setAnalogMode)
+                  0008171e    00000046                   : sysctl.obj (.text:SysCtl_selectXTAL)
+                  00081764    00000044     main.obj (.text:GPIO_writePin)
+                  000817a8    00000044     ndt_init.obj (.text:GPIO_writePin)
+                  000817ec    00000040     driverlib.lib : sysctl.obj (.text:SysCtl_pollX1Counter)
+                  0008182c    0000003d                   : interrupt.obj (.text:Interrupt_initModule)
+                  00081869    0000003c                   : dma.obj (.text:DMA_configTransfer)
+                  000818a5    0000003c     main.obj (.text:GPIO_readPin)
+                  000818e1    0000003c     ndt_init.obj (.text:GPIO_readPin)
+                  0008191d    0000003b     board.obj (.text:GPIO_init)
+                  00081958    0000003b     main.obj (.text:GPIO_togglePin)
+                  00081993    0000003b     m24m01e.obj (.text:m24m01e_wait_ready)
+                  000819ce    0000003b     max14808.obj (.text:max14808_enter_receive_mode)
+                  00081a09    0000003a     ndt_init.obj (.text:EPWM_setADCTriggerEventPrescale)
+                  00081a43    0000003a     ndt_acq.obj (.text:NDT_acqInit)
+                  00081a7d    0000003a     ndt_init.obj (.text:NDT_checkSupplies)
+                  00081ab7    00000038     ndt_acq.obj (.text:ndt_claimRecord)
+                  00081aef    00000037     driverlib.lib : dma.obj (.text:DMA_configBurst)
+                  00081b26    00000037                   : gpio.obj (.text:GPIO_setPinConfig)
+                  00081b5d    00000037                   : gpio.obj (.text:GPIO_setQualificationMode)
+                  00081b94    00000037                   : interrupt.obj (.text:Interrupt_enable)
+                  00081bcb    00000036     device.obj (.text:Device_init)
+                  00081c01    00000035     max14808.obj (.text:_write_channel)
+                  00081c36    00000034     ndt_init.obj (.text:ndt_initEeprom)
+                  00081c6a    00000034     ndt_init.obj (.text:ndt_timer1ISR)
+                  00081c9e    00000032     ndt_acq.obj (.text:ndt_cfgDMA)
+                  00081cd0    00000031     driverlib.lib : gpio.obj (.text:GPIO_setDirectionMode)
+                  00081d01    00000030     main.obj (.text:hook_store_load)
+                  00081d31    0000002f     ndt_init.obj (.text:ndt_initPulser)
+                  00081d60    0000002f     ndt_store.obj (.text:ndt_store_find)
+                  00081d8f    0000002e     board.obj (.text:ADC_setInterruptSOCTrigger)
+                  00081dbd    0000002e     rts2800_fpu32_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  00081deb    0000002e     ndt_init.obj (.text:ndt_delay_us)
+                  00081e19    0000002d     main.obj (.text:hook_store_save)
+                  00081e46    0000002b     rts2800_fpu32_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  00081e71    0000002b     ndt_init.obj (.text:ndt_tapInRange)
+                  00081e9c    0000002a     driverlib.lib : i2c.obj (.text:I2C_enableInterrupt)
+                  00081ec6    0000002a     max14808.obj (.text:_write_cc_pins)
+                  00081ef0    00000029     max14808.obj (.text:max14808_set_mode)
+                  00081f19    00000029     rts2800_fpu32_eabi.lib : exit.c.obj (.text)
+                  00081f42    00000028     max14808.obj (.text:_write_mode_pins)
+                  00081f6a    00000027     driverlib.lib : adc.obj (.text:ADC_setVREF)
+                  00081f91    00000027     ndt_acq.obj (.text:EPWM_isBaseValid)
+                  00081fb8    00000027     ndt_init.obj (.text:EPWM_isBaseValid)
+                  00081fdf    00000020     driverlib.lib : adc.obj (.text:ADC_setOffsetTrimAll)
+
+.text.3    0    00082000    00001000     
+                  00082000    00000027     ndt_sm.obj (.text:ndt_sm_post)
+                  00082027    00000026     board.obj (.text:I2C_setFIFOInterruptLevel)
+                  0008204d    00000025     board.obj (.text:ADC_disablePPBEvent)
+                  00082072    00000025     board.obj (.text:ADC_disablePPBEventInterrupt)
+                  00082097    00000025     driverlib.lib : dma.obj (.text:DMA_configAddresses)
+                  000820bc    00000025                   : sysctl.obj (.text:SysCtl_selectXTALSingleEnded)
+                  000820e1    00000025     m24m01e.obj (.text:m24m01e_init)
+                  00082106    00000024     board.obj (.text:ADC_enablePPBEvent)
+                  0008212a    00000024     board.obj (.text:ADC_enablePPBEventInterrupt)
+                  0008214e    00000024     driverlib.lib : sysctl.obj (.text:DCC_enableSingleShotMode)
+                  00082172    00000023     board.obj (.text:ADC_setPPBCalibrationOffset)
+                  00082195    00000023     board.obj (.text:ADC_setupPPB)
+                  000821b8    00000023     driverlib.lib : dma.obj (.text:DMA_isBaseValid)
+                  000821db    00000023     ndt_acq.obj (.text:DMA_isBaseValid)
+                  000821fe    00000022     ndt_acq.obj (.text:ADC_clearPPBEventStatus)
+                  00082220    00000022     driverlib.lib : i2c.obj (.text:I2C_clearInterruptStatus)
+                  00082242    00000022     ndt_store.obj (.text:get32)
+                  00082264    00000020     driverlib.lib : i2c.obj (.text:I2C_configureModuleFrequency)
+                  00082284    00000020     ndt_init.obj (.text:ndt_initAFE)
+                  000822a4    0000001e     driverlib.lib : sysctl.obj (.text:DCC_setCounter0ClkSource)
+                  000822c2    0000001e                   : sysctl.obj (.text:DCC_setCounter1ClkSource)
+                  000822e0    0000001e                   : interrupt.obj (.text:Interrupt_initVectorTable)
+                  000822fe    0000001d     ndt_init.obj (.text:ADC_getInterruptStatus)
+                  0008231b    0000001d     rts2800_fpu32_eabi.lib : memcpy.c.obj (.text)
+                  00082338    0000001c     board.obj (.text:ADC_setSOCPriority)
+                  00082354    0000001c     ndt_init.obj (.text:EPWM_enableADCTrigger)
+                  00082370    0000001c     ndt_init.obj (.text:EPWM_setClockPrescaler)
+                  0008238c    0000001c     ndt_sm.obj (.text:q_pop)
+                  000823a8    0000001b     ndt_acq.obj (.text:DMA_configDestAddress)
+                  000823c3    0000001b     ndt_acq.obj (.text:DMA_setInterruptMode)
+                  000823de    0000001b     board.obj (.text:I2C_setOwnAddress)
+                  000823f9    0000001b     board.obj (.text:I2C_setTargetAddress)
+                  00082414    0000001b     i2ca_eeprom.obj (.text:I2C_setTargetAddress)
+                  0008242f    0000001b     ndt_init.obj (.text:ndt_initSlave)
+                  0008244a    0000001b     rts2800_fpu32_eabi.lib : fd_toul28.asm.obj (.text)
+                  00082465    0000001a     board.obj (.text:ADC_disablePPBEventCBCClear)
+                  0008247f    0000001a     board.obj (.text:ADC_disablePPBTwosComplement)
+                  00082499    0000001a     ndt_init.obj (.text:CPUTimer_startTimer)
+                  000824b3    0000001a     i2ca_eeprom.obj (.text:I2C_getStopConditionStatus)
+                  000824cd    0000001a     board.obj (.text:I2C_setAddressMode)
+                  000824e7    0000001a     board.obj (.text:I2C_setBitCount)
+                  00082501    0000001a     board.obj (.text:I2C_setConfig)
+                  0008251b    0000001a     i2ca_eeprom.obj (.text:I2C_setConfig)
+                  00082535    0000001a     board.obj (.text:I2C_setEmulationMode)
+                  0008254f    0000001a     driverlib.lib : sysctl.obj (.text:SysCtl_getLowSpeedClock)
+                  00082569    0000001a     ndt_store.obj (.text:ascan_checksum)
+                  00082583    0000001a     main.obj (.text:hook_after_capture)
+                  0008259d    00000019     board.obj (.text:ADC_setPPBReferenceOffset)
+                  000825b6    00000019     driverlib.lib : sysctl.obj (.text:SysCtl_setPLLSysClk)
+                  000825cf    00000019     m24m01e.obj (.text:m24m01e_probe)
+                  000825e8    00000019     ndt_store.obj (.text:put32)
+                  00082601    00000018     ndt_acq.obj (.text:ADC_getPPBEventStatus)
+                  00082619    00000018     board.obj (.text:I2C_disableFIFO)
+                  00082631    00000018     board.obj (.text:I2C_enableFIFO)
+                  00082649    00000018     main.obj (.text:hook_supplies_ok)
+                  00082661    00000018     max14808.obj (.text:max14808_set_current)
+                  00082679    00000017     board.obj (.text:ASysCtl_setAnalogReferenceExternal)
+                  00082690    00000017     driverlib.lib : cputimer.obj (.text:CPUTimer_isBaseValid)
+                  000826a7    00000017     main.obj (.text:CPUTimer_isBaseValid)
+                  000826be    00000017     ndt_init.obj (.text:CPUTimer_isBaseValid)
+                  000826d5    00000017     ndt_init.obj (.text:CPUTimer_setPreScaler)
+                  000826ec    00000017     ndt_acq.obj (.text:DMA_getOverflowFlag)
+                  00082703    00000017     device.obj (.text:SysCtl_enablePeripheral)
+                  0008271a    00000017     driverlib.lib : sysctl.obj (.text:SysCtl_enablePeripheral)
+                  00082731    00000017     ndt_init.obj (.text:SysCtl_enablePeripheral)
+                  00082748    00000017     ndt_sm.obj (.text:ndt_sm_init)
+                  0008275f    00000017     rts2800_fpu32_eabi.lib : boot28.asm.obj (.text)
+                  00082776    00000017     i2ca_eeprom.obj (.text:wait_flag_set)
+                  0008278d    00000016     ndt_init.obj (.text:ADC_readResult)
+                  000827a3    00000016     board.obj (.text:ADC_setInterruptCycleOffset)
+                  000827b9    00000016     board.obj (.text:ADC_setInterruptPulseMode)
+                  000827cf    00000016     ndt_acq.obj (.text:ADC_setInterruptPulseMode)
+                  000827e5    00000016     board.obj (.text:ADC_setPrescaler)
+                  000827fb    00000016     driverlib.lib : sysctl.obj (.text:DCC_disableDoneSignal)
+                  00082811    00000016                   : interrupt.obj (.text:Interrupt_defaultHandler)
+                  00082827    00000016     rts2800_fpu32_eabi.lib : ul_tofd28.asm.obj (.text)
+                  0008283d    00000016     i2ca_eeprom.obj (.text:wait_bus_free)
+                  00082853    00000016     i2ca_eeprom.obj (.text:wait_stop_done)
+                  00082869    00000015     board.obj (.text:ADC_disableBurstMode)
+                  0008287e    00000015     ndt_init.obj (.text:CPUTimer_enableInterrupt)
+                  00082893    00000015     driverlib.lib : sysctl.obj (.text:DCC_clearDoneFlag)
+                  000828a8    00000015                   : sysctl.obj (.text:DCC_clearErrorFlag)
+                  000828bd    00000015                   : sysctl.obj (.text:DCC_disableErrorSignal)
+                  000828d2    00000015                   : sysctl.obj (.text:DCC_isBaseValid)
+                  000828e7    00000015     ndt_acq.obj (.text:DMA_clearTriggerFlag)
+                  000828fc    00000015     ndt_acq.obj (.text:DMA_setEmulationMode)
+                  00082911    00000015     ndt_acq.obj (.text:DMA_startChannel)
+                  00082926    00000015     ndt_acq.obj (.text:DMA_stopChannel)
+                  0008293b    00000015     ndt_init.obj (.text:NDT_initAll)
+                  00082950    00000015     ndt_i2cb.obj (.text:ndt_i2cb_init)
+                  00082965    00000014     ndt_acq.obj (.text:ADC_clearInterruptStatus)
+                  00082979    00000014     ndt_init.obj (.text:ADC_clearInterruptStatus)
+                  0008298d    00000014     ndt_init.obj (.text:ADC_forceMultipleSOC)
+                  000829a1    00000014     ndt_init.obj (.text:CPUTimer_reloadTimerCounter)
+                  000829b5    00000014     driverlib.lib : sysctl.obj (.text:DCC_disableModule)
+                  000829c9    00000014                   : sysctl.obj (.text:DCC_enableModule)
+                  000829dd    00000014     ndt_acq.obj (.text:EPWM_setTimeBaseCounterMode)
+                  000829f1    00000014     ndt_init.obj (.text:EPWM_setTimeBaseCounterMode)
+                  00082a05    00000014     ndt_init.obj (.text:EPWM_setTimeBasePeriod)
+                  00082a19    00000014     driverlib.lib : gpio.obj (.text:GPIO_isPinValid)
+                  00082a2d    00000014     main.obj (.text:GPIO_isPinValid)
+                  00082a41    00000014     ndt_init.obj (.text:GPIO_isPinValid)
+                  00082a55    00000014     i2ca_eeprom.obj (.text:I2C_putData)
+                  00082a69    00000014     ndt_i2cb.obj (.text:I2C_putData)
+                  00082a7d    00000014     device.obj (.text:SysCtl_deviceCal)
+                  00082a91    00000014     ndt_store.obj (.text:map_dev)
+                  00082aa5    00000013     board.obj (.text:ADC_enableConverter)
+                  00082ab8    00000013     board.obj (.text:ADC_isBaseValid)
+                  00082acb    00000013     driverlib.lib : adc.obj (.text:ADC_isBaseValid)
+                  00082ade    00000013     ndt_acq.obj (.text:ADC_isBaseValid)
+                  00082af1    00000013     ndt_init.obj (.text:ADC_isBaseValid)
+                  00082b04    00000013     driverlib.lib : cputimer.obj (.text:CPUTimer_setEmulationMode)
+                  00082b17    00000013     ndt_acq.obj (.text:DMA_disableInterrupt)
+                  00082b2a    00000013     ndt_acq.obj (.text:DMA_disableOverrunInterrupt)
+                  00082b3d    00000013     ndt_acq.obj (.text:DMA_enableInterrupt)
+                  00082b50    00000013     ndt_acq.obj (.text:DMA_enableTrigger)
+                  00082b63    00000013     board.obj (.text:I2C_disableLoopback)
+                  00082b76    00000013     board.obj (.text:I2C_disableModule)
+                  00082b89    00000013     board.obj (.text:I2C_enableModule)
+                  00082b9c    00000013     ndt_i2cb.obj (.text:I2C_getInterruptSource)
+                  00082baf    00000013     board.obj (.text:I2C_isBaseValid)
+                  00082bc2    00000013     driverlib.lib : i2c.obj (.text:I2C_isBaseValid)
+                  00082bd5    00000013     i2ca_eeprom.obj (.text:I2C_isBaseValid)
+                  00082be8    00000013     ndt_i2cb.obj (.text:I2C_isBaseValid)
+                  00082bfb    00000013     i2ca_eeprom.obj (.text:I2C_sendStartCondition)
+                  00082c0e    00000013     i2ca_eeprom.obj (.text:I2C_sendStopCondition)
+                  00082c21    00000013     i2ca_eeprom.obj (.text:i2ca_abort)
+                  00082c34    00000013     i2ca_eeprom.obj (.text:i2ca_ep_delay_ms)
+                  00082c47    00000012     ndt_init.obj (.text:CPUTimer_clearOverflowFlag)
+                  00082c59    00000012     ndt_acq.obj (.text:EPWM_setTimeBaseCounter)
+                  00082c6b    00000012     ndt_init.obj (.text:EPWM_setTimeBaseCounter)
+                  00082c7d    00000012     i2ca_eeprom.obj (.text:I2C_clearStatus)
+                  00082c8f    00000012     ndt_i2cb.obj (.text:I2C_clearStatus)
+                  00082ca1    00000012     board.obj (.text:I2C_setDataCount)
+                  00082cb3    00000012     i2ca_eeprom.obj (.text:I2C_setDataCount)
+                  00082cc5    00000012     ndt_init.obj (.text:ndt_burstWait)
+                  00082cd7    00000011     ndt_init.obj (.text:CPUTimer_setPeriod)
+                  00082ce8    00000011     ndt_init.obj (.text:EPWM_disablePhaseShiftLoad)
+                  00082cf9    00000011     main.obj (.text:hook_on_thermal_enter)
+                  00082d0a    00000011     main.obj (.text:hook_set_burst_cycles)
+                  00082d1b    00000011     main.obj (.text:main)
+                  00082d2c    00000010     board.obj (.text:AFE_GAIN_A1_init)
+                  00082d3c    00000010     board.obj (.text:AFE_GAIN_A2_init)
+                  00082d4c    00000010     board.obj (.text:AFE_GAIN_B1_init)
+                  00082d5c    00000010     board.obj (.text:AFE_GAIN_B2_init)
+                  00082d6c    00000010     board.obj (.text:Analog_EN_init)
+                  00082d7c    00000010     board.obj (.text:BOOT0_init)
+                  00082d8c    00000010     board.obj (.text:BOOT1_init)
+                  00082d9c    00000010     board.obj (.text:CH1_A_MCU_init)
+                  00082dac    00000010     board.obj (.text:CH1_B_MCU_init)
+                  00082dbc    00000010     board.obj (.text:CH2_A_MCU_init)
+                  00082dcc    00000010     board.obj (.text:CH2_B_MCU_init)
+                  00082ddc    00000010     board.obj (.text:CH3_A_MCU_init)
+                  00082dec    00000010     board.obj (.text:CH3_B_MCU_init)
+                  00082dfc    00000010     board.obj (.text:CH4_A_MCU_init)
+                  00082e0c    00000010     board.obj (.text:CH4_B_MCU_init)
+                  00082e1c    00000010     board.obj (.text:CH5_A_MCU_init)
+                  00082e2c    00000010     board.obj (.text:CH6_A_MCU_init)
+                  00082e3c    00000010     board.obj (.text:CH6_B_MCU_init)
+                  00082e4c    00000010     board.obj (.text:CH7_A_MCU_init)
+                  00082e5c    00000010     board.obj (.text:CH7_B_MCU_init)
+                  00082e6c    00000010     board.obj (.text:CH8_A_MCU_init)
+                  00082e7c    00000010     board.obj (.text:CH8_B_MCU_init)
+                  00082e8c    00000010     main.obj (.text:CPUTimer_getTimerCount)
+                  00082e9c    00000010     ndt_init.obj (.text:CPUTimer_getTimerCount)
+                  00082eac    00000010     board.obj (.text:EEPROM_WC_init)
+                  00082ebc    00000010     i2ca_eeprom.obj (.text:I2C_getData)
+                  00082ecc    00000010     ndt_i2cb.obj (.text:I2C_getData)
+                  00082edc    00000010     i2ca_eeprom.obj (.text:I2C_getStatus)
+                  00082eec    00000010     board.obj (.text:MCU_LED_init)
+                  00082efc    00000010     board.obj (.text:MODE0_init)
+                  00082f0c    00000010     board.obj (.text:MODE1_init)
+                  00082f1c    00000010     board.obj (.text:Pulser_EN_init)
+                  00082f2c    00000010     board.obj (.text:THP_init)
+                  00082f3c    00000010     ndt_sm.obj (.text:elapsed)
+                  00082f4c    00000010     m24m01e.obj (.text:mem_dsel7)
+                  00082f5c    0000000f     board.obj (.text:Board_init)
+                  00082f6b    0000000f     board.obj (.text:CH5_B_MCU_init)
+                  00082f7a    0000000f     board.obj (.text:Interrupt_register)
+                  00082f89    0000000f     ndt_acq.obj (.text:Interrupt_register)
+                  00082f98    0000000f     ndt_init.obj (.text:Interrupt_register)
+                  00082fa7    0000000f     ndt_acq.obj (.text:NDT_acqRecord)
+                  00082fb6    0000000e     ndt_store.obj (.text:ndt_store_init)
+                  00082fc4    0000000e     rts2800_fpu32_eabi.lib : fd_sub28.asm.obj (.text)
+                  00082fd2    0000000d     board.obj (.text:INTERRUPT_init)
+                  00082fdf    0000000d     driverlib.lib : interrupt.obj (.text:Interrupt_disableGlobal)
+                  00082fec    0000000d                   : interrupt.obj (.text:Interrupt_enableGlobal)
+                  00082ff9    00000007     board.obj (.text:ASysCtl_disableTemperatureSensor)
+
+.text.4    0    00083000    0000013f     
+                  00083000    0000000d     main.obj (.text:Interrupt_enableGlobal)
+                  0008300d    0000000d     device.obj (.text:SysCtl_setLowSpeedClock)
+                  0008301a    0000000d     ndt_sm.obj (.text:accept_trigger)
+                  00083027    0000000d     main.obj (.text:hook_thermal_fault)
+                  00083034    0000000d     m24m01e.obj (.text:map_io)
+                  00083041    0000000c     ndt_init.obj (.text:NDT_millis)
+                  0008304d    0000000c     main.obj (.text:hook_on_voltage_fault)
+                  00083059    0000000c     ndt_store.obj (.text:put16)
+                  00083065    0000000c     rts2800_fpu32_eabi.lib : args_main.c.obj (.text)
+                  00083071    0000000c     ndt_i2cb.obj (.text:select_status)
+                  0008307d    0000000b     device.obj (.text:SysCtl_disableWatchdog)
+                  00083088    0000000b     driverlib.lib : sysctl.obj (.text:SysCtl_isMCDClockFailureDetected)
+                  00083093    0000000a     ndt_acq.obj (.text:DMA_initController)
+                  0008309d    0000000a     driverlib.lib : interrupt.obj (.text:Interrupt_illegalOperationHandler)
+                  000830a7    0000000a                   : interrupt.obj (.text:Interrupt_nmiHandler)
+                  000830b1    00000009     ndt_init.obj (.text:ndt_gpio_write)
+                  000830ba    00000009     ndt_sm.obj (.text:now_ms)
+                  000830c3    00000009     rts2800_fpu32_eabi.lib : _lock.c.obj (.text)
+                  000830cc    00000008                            : copy_decompress_none.c.obj (.text:decompress:none)
+                  000830d4    00000008     f28002x_codestartbranch.obj (.text)
+                  000830dc    00000008     ndt_store.obj (.text:get16)
+                  000830e4    00000007     device.obj (.text:ASysCtl_lockVREG)
+                  000830eb    00000007     driverlib.lib : sysctl.obj (.text:SysCtl_resetMCD)
+                  000830f2    00000007     device.obj (.text:__error__)
+                  000830f9    00000007     ndt_i2cb.obj (.text:ndt_i2cb_lock_tx)
+                  00083100    00000007     rts2800_fpu32_eabi.lib : memset.c.obj (.text)
+                  00083107    00000007     ndt_store.obj (.text:slot_addr)
+                  0008310e    00000006     board.obj (.text:ASYSCTL_init)
+                  00083114    00000006     ndt_acq.obj (.text:Interrupt_clearACKGroup)
+                  0008311a    00000006     ndt_i2cb.obj (.text:Interrupt_clearACKGroup)
+                  00083120    00000006     rts2800_fpu32_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI)
+                  00083126    00000006     ndt_init.obj (.text:ndt_gpio_read)
+                  0008312c    00000005     board.obj (.text:ADC_init)
+                  00083131    00000005     board.obj (.text:I2C_init)
+                  00083136    00000004     main.obj (.text:hook_thermal_blink)
+                  0008313a    00000003     ndt_acq.obj (.text:NDT_acqPool)
+                  0008313d    00000002     rts2800_fpu32_eabi.lib : pre_init.c.obj (.text)
+
+MODULE SUMMARY
+
+       Module                        code    ro data   rw data
+       ------                        ----    -------   -------
+    .\
+       ndt_acq.obj                   1525    191       8361   
+       ndt_init.obj                  1497    356       149    
+       ndt_store.obj                 902     0         0      
+       main.obj                      593     153       6      
+       i2ca_eeprom.obj               650     62        0      
+       ndt_i2cb.obj                  464     71        26     
+       m24m01e.obj                   395     0         0      
+       max14808.obj                  382     0         0      
+       ndt_sm.obj                    315     0         46     
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        6723    833       8588   
+                                                              
+    .\device\
+       device.obj                    289     85        0      
+       f28002x_codestartbranch.obj   10      0         0      
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        299     85        0      
+                                                              
+    .\syscfg\
+       board.obj                     2790    190       0      
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        2790    190       0      
+                                                              
+    C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/ccs/Debug/driverlib.lib
+       sysctl.obj                    1345    154       0      
+       dma.obj                       414     151       0      
+       gpio.obj                      331     152       0      
+       i2c.obj                       227     75        0      
+       adc.obj                       182     75        0      
+       interrupt.obj                 214     0         0      
+       cputimer.obj                  42      80        0      
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        2755    687       0      
+                                                              
+    C:\ti\ti-cgt-c2000_22.6.0.LTS\lib\rts2800_fpu32_eabi.lib
+       fd_add28.asm.obj              156     0         0      
+       fd_div28.asm.obj              139     0         0      
+       fs_div28.asm.obj              136     0         0      
+       exit.c.obj                    41      0         6      
+       copy_decompress_lzss.c.obj    46      0         0      
+       autoinit.c.obj                43      0         0      
+       memcpy.c.obj                  29      0         0      
+       fd_toul28.asm.obj             27      0         0      
+       boot28.asm.obj                23      0         0      
+       ul_tofd28.asm.obj             22      0         0      
+       fd_sub28.asm.obj              14      0         0      
+       _lock.c.obj                   9       0         4      
+       args_main.c.obj               12      0         0      
+       copy_decompress_none.c.obj    8       0         0      
+       memset.c.obj                  7       0         0      
+       copy_zero_init.c.obj          6       0         0      
+       pre_init.c.obj                2       0         0      
+       startup.c.obj                 1       0         0      
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        721     0         10     
+                                                              
+       Heap:                         0       0         256    
+       Stack:                        0       0         512    
+       Linker Generated:             0       40        0      
+    +--+-----------------------------+-------+---------+---------+
+       Grand Total:                  13288   1835      9366   
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 0008801c records: 3, size/record: 4, table size: 12
+	.data: load addr=00088000, load size=0000000e bytes, run addr=0000bbd2, run size=0000003a bytes, compression=lzss
+	.bss: load addr=00088014, load size=00000004 bytes, run addr=0000a000, run size=00001ad2 bytes, compression=zero_init
+	ramgs0: load addr=00088018, load size=00000004 bytes, run addr=0000c000, run size=00000690 bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 0008800e records: 3, size/record: 2, table size: 6
+	index: 0, handler: __TI_zero_init
+	index: 1, handler: __TI_decompress_lzss
+	index: 2, handler: __TI_decompress_none
+
+
+GLOBAL DATA SYMBOLS: SORTED BY DATA PAGE
+
+address     data page           name
+--------    ----------------    ----
+00000400      10 (00000400)     __stack
+
+0000ba00     2e8 (0000ba00)     g_store
+0000ba02     2e8 (0000ba00)     g_eeprom
+0000ba0e     2e8 (0000ba00)     g_lastHdr
+
+0000ba40     2e9 (0000ba40)     g_pulser
+
+0000bad2     2eb (0000bac0)     _sys_memory
+
+0000bbd2     2ef (0000bbc0)     g_hdrStream
+0000bbf6     2ef (0000bbc0)     __TI_enable_exit_profile_output
+0000bbf8     2ef (0000bbc0)     __TI_cleanup_ptr
+0000bbfa     2ef (0000bbc0)     __TI_dtors_ptr
+0000bbfc     2ef (0000bbc0)     g_voltBuf
+
+0000bc02     2f0 (0000bc00)     g_statusFlags
+0000bc06     2f0 (0000bc00)     _lock
+0000bc08     2f0 (0000bc00)     _unlock
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+page  address   name                             
+----  -------   ----                             
+0     0008312c  ADC_init                         
+0     00081fdf  ADC_setOffsetTrimAll             
+0     00081378  ADC_setPPBTripLimits             
+0     00081f6a  ADC_setVREF                      
+0     00082d2c  AFE_GAIN_A1_init                 
+0     00082d3c  AFE_GAIN_A2_init                 
+0     00082d4c  AFE_GAIN_B1_init                 
+0     00082d5c  AFE_GAIN_B2_init                 
+0     0008310e  ASYSCTL_init                     
+0     00082d6c  Analog_EN_init                   
+0     00082d7c  BOOT0_init                       
+0     00082d8c  BOOT1_init                       
+0     00082f5c  Board_init                       
+0     00081f19  C$$EXIT                          
+0     00082d9c  CH1_A_MCU_init                   
+0     00082dac  CH1_B_MCU_init                   
+0     00082dbc  CH2_A_MCU_init                   
+0     00082dcc  CH2_B_MCU_init                   
+0     00082ddc  CH3_A_MCU_init                   
+0     00082dec  CH3_B_MCU_init                   
+0     00082dfc  CH4_A_MCU_init                   
+0     00082e0c  CH4_B_MCU_init                   
+0     00082e1c  CH5_A_MCU_init                   
+0     00082f6b  CH5_B_MCU_init                   
+0     00082e2c  CH6_A_MCU_init                   
+0     00082e3c  CH6_B_MCU_init                   
+0     00082e4c  CH7_A_MCU_init                   
+0     00082e5c  CH7_B_MCU_init                   
+0     00082e6c  CH8_A_MCU_init                   
+0     00082e7c  CH8_B_MCU_init                   
+0     00082b04  CPUTimer_setEmulationMode        
+0     00082097  DMA_configAddresses              
+0     00081aef  DMA_configBurst                  
+0     0008096d  DMA_configMode                   
+0     00081869  DMA_configTransfer               
+0     00081692  DMA_configWrap                   
+0     00080bde  Device_enableAllPeripherals      
+0     00081bcb  Device_init                      
+0     00082eac  EEPROM_WC_init                   
+0     0008191d  GPIO_init                        
+0     000816d8  GPIO_setAnalogMode               
+0     00081cd0  GPIO_setDirectionMode            
+0     00081486  GPIO_setPadConfig                
+0     00081b26  GPIO_setPinConfig                
+0     00081b5d  GPIO_setQualificationMode        
+0     00082220  I2C_clearInterruptStatus         
+0     00082264  I2C_configureModuleFrequency     
+0     00081e9c  I2C_enableInterrupt              
+0     00083131  I2C_init                         
+0     000812b0  I2C_initController               
+0     00082fd2  INTERRUPT_init                   
+0     000807ce  INT_myI2CB_ISR                   
+0     00082811  Interrupt_defaultHandler         
+0     00081b94  Interrupt_enable                 
+0     0008309d  Interrupt_illegalOperationHandler
+0     0008182c  Interrupt_initModule             
+0     000822e0  Interrupt_initVectorTable        
+0     000830a7  Interrupt_nmiHandler             
+0     00082eec  MCU_LED_init                     
+0     00082efc  MODE0_init                       
+0     00082f0c  MODE1_init                       
+0     00081a43  NDT_acqInit                      
+0     0008313a  NDT_acqPool                      
+0     00082fa7  NDT_acqRecord                    
+0     00080b43  NDT_acqRun                       
+0     00000232  NDT_burst                        
+0     00081a7d  NDT_checkSupplies                
+0     0008293b  NDT_initAll                      
+0     00083041  NDT_millis                       
+0     00080321  PinMux_init                      
+0     00082f1c  Pulser_EN_init                   
+0     00089158  RamfuncsLoadEnd                  
+abs   00000158  RamfuncsLoadSize                 
+0     00089000  RamfuncsLoadStart                
+0     00000280  RamfuncsRunEnd                   
+abs   00000158  RamfuncsRunSize                  
+0     00000128  RamfuncsRunStart                 
+0     0000027c  SysCtl_delay                     
+0     0008124b  SysCtl_getClock                  
+0     0008254f  SysCtl_getLowSpeedClock          
+0     000806d0  SysCtl_isPLLValid                
+0     00081605  SysCtl_selectOscSource           
+0     0008171e  SysCtl_selectXTAL                
+0     000820bc  SysCtl_selectXTALSingleEnded     
+0     000805ad  SysCtl_setClock                  
+0     00082f2c  THP_init                         
+0     0008801c  __TI_CINIT_Base                  
+0     00088028  __TI_CINIT_Limit                 
+0     00088028  __TI_CINIT_Warm                  
+0     0008800e  __TI_Handler_Table_Base          
+0     00088014  __TI_Handler_Table_Limit         
+0     00000600  __TI_STACK_END                   
+abs   00000200  __TI_STACK_SIZE                  
+abs   00000100  __TI_SYSMEM_SIZE                 
+0     00081e46  __TI_auto_init_nobinit_nopinit   
+0     0000bbf8  __TI_cleanup_ptr                 
+0     00081dbd  __TI_decompress_lzss             
+0     000830cc  __TI_decompress_none             
+0     0000bbfa  __TI_dtors_ptr                   
+0     0000bbf6  __TI_enable_exit_profile_output  
+abs   ffffffff  __TI_pprof_out_hndl              
+abs   ffffffff  __TI_prof_data_size              
+abs   ffffffff  __TI_prof_data_start             
+0     00083120  __TI_zero_init                   
+0     00080aa7  __c28xabi_addd                   
+0     00080d06  __c28xabi_divd                   
+0     00080d91  __c28xabi_divf                   
+0     0008244a  __c28xabi_dtoul                  
+0     00082fc4  __c28xabi_subd                   
+0     00082827  __c28xabi_ultod                  
+n/a   UNDEFED   __c_args__                       
+0     000830f2  __error__                        
+0     00000400  __stack                          
+0     00083065  _args_main                       
+0     0008275f  _c_int00                         
+0     0000bc06  _lock                            
+0     000830cb  _nop                             
+0     000830c7  _register_lock                   
+0     000830c3  _register_unlock                 
+0     0000bad2  _sys_memory                      
+0     00080fff  _system_post_cinit               
+0     0008313d  _system_pre_init                 
+0     0000bc08  _unlock                          
+0     00081f19  abort                            
+0     00080000  code_start                       
+0     00081f1b  exit                             
+0     0000ba02  g_eeprom                         
+0     0000bbd2  g_hdrStream                      
+0     0000ba0e  g_lastHdr                        
+0     0000ba40  g_pulser                         
+0     0000bc02  g_statusFlags                    
+0     0000ba00  g_store                          
+0     0000bbfc  g_voltBuf                        
+0     00082c34  i2ca_ep_delay_ms                 
+0     00080e99  i2ca_ep_write                    
+0     000808ab  i2ca_ep_write_read               
+0     000820e1  m24m01e_init                     
+0     000825cf  m24m01e_probe                    
+0     000813d4  m24m01e_read                     
+0     00081993  m24m01e_wait_ready               
+0     000814d8  m24m01e_write                    
+0     00082d1b  main                             
+0     000819ce  max14808_enter_receive_mode      
+0     00081000  max14808_init                    
+0     00082661  max14808_set_current             
+0     00081ef0  max14808_set_mode                
+0     0008231b  memcpy                           
+0     00083100  memset                           
+0     00080008  myADCA_init                      
+0     000801bc  myADCC_init                      
+0     0008152a  myI2CA_init                      
+0     00081574  myI2CB_init                      
+0     00000128  ndt_blockISR                     
+0     00082950  ndt_i2cb_init                    
+0     000830f9  ndt_i2cb_lock_tx                 
+0     00082748  ndt_sm_init                      
+0     00082000  ndt_sm_post                      
+0     00081314  ndt_sm_step                      
+0     00081d60  ndt_store_find                   
+0     00080c78  ndt_store_hdr_to_stream          
+0     00082fb6  ndt_store_init                   
+0     00080f18  ndt_store_load                   
+0     00080474  ndt_store_save                   
+0     00081c6a  ndt_timer1ISR                    
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+page  address   name                             
+----  -------   ----                             
+0     00000128  RamfuncsRunStart                 
+0     00000128  ndt_blockISR                     
+0     00000232  NDT_burst                        
+0     0000027c  SysCtl_delay                     
+0     00000280  RamfuncsRunEnd                   
+0     00000400  __stack                          
+0     00000600  __TI_STACK_END                   
+0     0000ba00  g_store                          
+0     0000ba02  g_eeprom                         
+0     0000ba0e  g_lastHdr                        
+0     0000ba40  g_pulser                         
+0     0000bad2  _sys_memory                      
+0     0000bbd2  g_hdrStream                      
+0     0000bbf6  __TI_enable_exit_profile_output  
+0     0000bbf8  __TI_cleanup_ptr                 
+0     0000bbfa  __TI_dtors_ptr                   
+0     0000bbfc  g_voltBuf                        
+0     0000bc02  g_statusFlags                    
+0     0000bc06  _lock                            
+0     0000bc08  _unlock                          
+0     00080000  code_start                       
+0     00080008  myADCA_init                      
+0     000801bc  myADCC_init                      
+0     00080321  PinMux_init                      
+0     00080474  ndt_store_save                   
+0     000805ad  SysCtl_setClock                  
+0     000806d0  SysCtl_isPLLValid                
+0     000807ce  INT_myI2CB_ISR                   
+0     000808ab  i2ca_ep_write_read               
+0     0008096d  DMA_configMode                   
+0     00080aa7  __c28xabi_addd                   
+0     00080b43  NDT_acqRun                       
+0     00080bde  Device_enableAllPeripherals      
+0     00080c78  ndt_store_hdr_to_stream          
+0     00080d06  __c28xabi_divd                   
+0     00080d91  __c28xabi_divf                   
+0     00080e99  i2ca_ep_write                    
+0     00080f18  ndt_store_load                   
+0     00080fff  _system_post_cinit               
+0     00081000  max14808_init                    
+0     0008124b  SysCtl_getClock                  
+0     000812b0  I2C_initController               
+0     00081314  ndt_sm_step                      
+0     00081378  ADC_setPPBTripLimits             
+0     000813d4  m24m01e_read                     
+0     00081486  GPIO_setPadConfig                
+0     000814d8  m24m01e_write                    
+0     0008152a  myI2CA_init                      
+0     00081574  myI2CB_init                      
+0     00081605  SysCtl_selectOscSource           
+0     00081692  DMA_configWrap                   
+0     000816d8  GPIO_setAnalogMode               
+0     0008171e  SysCtl_selectXTAL                
+0     0008182c  Interrupt_initModule             
+0     00081869  DMA_configTransfer               
+0     0008191d  GPIO_init                        
+0     00081993  m24m01e_wait_ready               
+0     000819ce  max14808_enter_receive_mode      
+0     00081a43  NDT_acqInit                      
+0     00081a7d  NDT_checkSupplies                
+0     00081aef  DMA_configBurst                  
+0     00081b26  GPIO_setPinConfig                
+0     00081b5d  GPIO_setQualificationMode        
+0     00081b94  Interrupt_enable                 
+0     00081bcb  Device_init                      
+0     00081c6a  ndt_timer1ISR                    
+0     00081cd0  GPIO_setDirectionMode            
+0     00081d60  ndt_store_find                   
+0     00081dbd  __TI_decompress_lzss             
+0     00081e46  __TI_auto_init_nobinit_nopinit   
+0     00081e9c  I2C_enableInterrupt              
+0     00081ef0  max14808_set_mode                
+0     00081f19  C$$EXIT                          
+0     00081f19  abort                            
+0     00081f1b  exit                             
+0     00081f6a  ADC_setVREF                      
+0     00081fdf  ADC_setOffsetTrimAll             
+0     00082000  ndt_sm_post                      
+0     00082097  DMA_configAddresses              
+0     000820bc  SysCtl_selectXTALSingleEnded     
+0     000820e1  m24m01e_init                     
+0     00082220  I2C_clearInterruptStatus         
+0     00082264  I2C_configureModuleFrequency     
+0     000822e0  Interrupt_initVectorTable        
+0     0008231b  memcpy                           
+0     0008244a  __c28xabi_dtoul                  
+0     0008254f  SysCtl_getLowSpeedClock          
+0     000825cf  m24m01e_probe                    
+0     00082661  max14808_set_current             
+0     00082748  ndt_sm_init                      
+0     0008275f  _c_int00                         
+0     00082811  Interrupt_defaultHandler         
+0     00082827  __c28xabi_ultod                  
+0     0008293b  NDT_initAll                      
+0     00082950  ndt_i2cb_init                    
+0     00082b04  CPUTimer_setEmulationMode        
+0     00082c34  i2ca_ep_delay_ms                 
+0     00082d1b  main                             
+0     00082d2c  AFE_GAIN_A1_init                 
+0     00082d3c  AFE_GAIN_A2_init                 
+0     00082d4c  AFE_GAIN_B1_init                 
+0     00082d5c  AFE_GAIN_B2_init                 
+0     00082d6c  Analog_EN_init                   
+0     00082d7c  BOOT0_init                       
+0     00082d8c  BOOT1_init                       
+0     00082d9c  CH1_A_MCU_init                   
+0     00082dac  CH1_B_MCU_init                   
+0     00082dbc  CH2_A_MCU_init                   
+0     00082dcc  CH2_B_MCU_init                   
+0     00082ddc  CH3_A_MCU_init                   
+0     00082dec  CH3_B_MCU_init                   
+0     00082dfc  CH4_A_MCU_init                   
+0     00082e0c  CH4_B_MCU_init                   
+0     00082e1c  CH5_A_MCU_init                   
+0     00082e2c  CH6_A_MCU_init                   
+0     00082e3c  CH6_B_MCU_init                   
+0     00082e4c  CH7_A_MCU_init                   
+0     00082e5c  CH7_B_MCU_init                   
+0     00082e6c  CH8_A_MCU_init                   
+0     00082e7c  CH8_B_MCU_init                   
+0     00082eac  EEPROM_WC_init                   
+0     00082eec  MCU_LED_init                     
+0     00082efc  MODE0_init                       
+0     00082f0c  MODE1_init                       
+0     00082f1c  Pulser_EN_init                   
+0     00082f2c  THP_init                         
+0     00082f5c  Board_init                       
+0     00082f6b  CH5_B_MCU_init                   
+0     00082fa7  NDT_acqRecord                    
+0     00082fb6  ndt_store_init                   
+0     00082fc4  __c28xabi_subd                   
+0     00082fd2  INTERRUPT_init                   
+0     00083041  NDT_millis                       
+0     00083065  _args_main                       
+0     0008309d  Interrupt_illegalOperationHandler
+0     000830a7  Interrupt_nmiHandler             
+0     000830c3  _register_unlock                 
+0     000830c7  _register_lock                   
+0     000830cb  _nop                             
+0     000830cc  __TI_decompress_none             
+0     000830f2  __error__                        
+0     000830f9  ndt_i2cb_lock_tx                 
+0     00083100  memset                           
+0     0008310e  ASYSCTL_init                     
+0     00083120  __TI_zero_init                   
+0     0008312c  ADC_init                         
+0     00083131  I2C_init                         
+0     0008313a  NDT_acqPool                      
+0     0008313d  _system_pre_init                 
+0     0008800e  __TI_Handler_Table_Base          
+0     00088014  __TI_Handler_Table_Limit         
+0     0008801c  __TI_CINIT_Base                  
+0     00088028  __TI_CINIT_Limit                 
+0     00088028  __TI_CINIT_Warm                  
+0     00089000  RamfuncsLoadStart                
+0     00089158  RamfuncsLoadEnd                  
+abs   00000100  __TI_SYSMEM_SIZE                 
+abs   00000158  RamfuncsLoadSize                 
+abs   00000158  RamfuncsRunSize                  
+abs   00000200  __TI_STACK_SIZE                  
+abs   ffffffff  __TI_pprof_out_hndl              
+abs   ffffffff  __TI_prof_data_size              
+abs   ffffffff  __TI_prof_data_start             
+n/a   UNDEFED   __c_args__                       
+
+[164 symbols]

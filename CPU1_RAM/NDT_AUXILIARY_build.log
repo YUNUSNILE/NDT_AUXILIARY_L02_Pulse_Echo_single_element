@@ -1,0 +1,16 @@
+
+**** Build of configuration 'CPU1_RAM' for project 'NDT_AUXILIARY' ****
+
+"C:\\ti\\ccs2100\\ccs\\utils\\bin\\gmake" -k -j 20 all -r -O 
+ 
+C2000 Compiler - building file: "../ndt_acq.c"
+"C:/ti/ti-cgt-c2000_22.6.0.LTS/bin/cl2000" -v28 -ml -mt --float_support=fpu32 --idiv_support=idiv0 --tmu_support=tmu0 -Ooff --include_path="C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY" --include_path="C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY/device" --include_path="C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/" --include_path="C:/ti/ti-cgt-c2000_22.6.0.LTS/include" --define=DEBUG --define=RAM --c99 --diag_suppress=10063 --diag_warning=225 --diag_wrap=off --display_error_number --gen_func_subsections=on --abi=eabi --preproc_with_compile --preproc_dependency="ndt_acq.d_raw" --include_path="C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY/CPU1_RAM/syscfg" --cmd_file="syscfg/board.opt" --cmd_file="syscfg/c2000ware_libraries.opt"  "../ndt_acq.c"
+Finished building: "../ndt_acq.c"
+ 
+C2000 Linker - building target: "NDT_AUXILIARY.out"
+"C:/ti/ti-cgt-c2000_22.6.0.LTS/bin/cl2000" -v28 -ml -mt --float_support=fpu32 --idiv_support=idiv0 --tmu_support=tmu0 -Ooff --define=DEBUG --define=RAM --c99 --diag_suppress=10063 --diag_warning=225 --diag_wrap=off --display_error_number --gen_func_subsections=on --abi=eabi -z -m"NDT_AUXILIARY.map" --heap_size=0x100 --stack_size=0x200 --warn_sections -i"C:/ti/ti-cgt-c2000_22.6.0.LTS/lib" -i"C:/ti/ti-cgt-c2000_22.6.0.LTS/include" --reread_libs --diag_wrap=off --display_error_number --xml_link_info="NDT_AUXILIARY_linkInfo.xml" --entry_point=code_start --rom_model -o "NDT_AUXILIARY.out" "./i2ca_eeprom.obj" "./m24m01e.obj" "./main.obj" "./max14808.obj" "./ndt_acq.obj" "./syscfg/board.obj" "./syscfg/c2000ware_libraries.obj" "./ndt_i2cb.obj" "./ndt_init.obj" "./ndt_sm.obj" "./ndt_store.obj" "./unity.obj" "./device/device.obj" "./device/f28002x_codestartbranch.obj" "../28002x_generic_ram_lnk.cmd" "C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/ccs/Debug/driverlib.lib"  -llibc.a 
+<Linking>
+Finished building target: "NDT_AUXILIARY.out"
+ 
+**** Build finished ****
+
