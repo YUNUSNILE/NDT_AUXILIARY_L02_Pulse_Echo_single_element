@@ -1,0 +1,60 @@
+# FIXED
+
+Hardware/Platform/device/driverlib/fsi.obj: ../Hardware/Platform/device/driverlib/fsi.c
+Hardware/Platform/device/driverlib/fsi.obj: ../Hardware/Platform/device/driverlib/fsi.h
+Hardware/Platform/device/driverlib/fsi.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stdbool.h
+Hardware/Platform/device/driverlib/fsi.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/_ti_config.h
+Hardware/Platform/device/driverlib/fsi.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/linkage.h
+Hardware/Platform/device/driverlib/fsi.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stdint.h
+Hardware/Platform/device/driverlib/fsi.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/_stdint40.h
+Hardware/Platform/device/driverlib/fsi.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/sys/stdint.h
+Hardware/Platform/device/driverlib/fsi.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/sys/cdefs.h
+Hardware/Platform/device/driverlib/fsi.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/sys/_types.h
+Hardware/Platform/device/driverlib/fsi.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/machine/_types.h
+Hardware/Platform/device/driverlib/fsi.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/machine/_stdint.h
+Hardware/Platform/device/driverlib/fsi.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/sys/_stdint.h
+Hardware/Platform/device/driverlib/fsi.obj: ../Hardware/Platform/device/driverlib/inc/hw_fsi.h
+Hardware/Platform/device/driverlib/fsi.obj: ../Hardware/Platform/device/driverlib/inc/hw_memmap.h
+Hardware/Platform/device/driverlib/fsi.obj: ../Hardware/Platform/device/driverlib/inc/hw_types.h
+Hardware/Platform/device/driverlib/fsi.obj: ../Hardware/Platform/device/driverlib/cpu.h
+Hardware/Platform/device/driverlib/fsi.obj: ../Hardware/Platform/device/driverlib/debug.h
+Hardware/Platform/device/driverlib/fsi.obj: ../Hardware/Platform/device/driverlib/hw_reg_inclusive_terminology.h
+
+../Hardware/Platform/device/driverlib/fsi.c:
+
+../Hardware/Platform/device/driverlib/fsi.h:
+
+C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stdbool.h:
+
+C:/ti/ti-cgt-c2000_22.6.0.LTS/include/_ti_config.h:
+
+C:/ti/ti-cgt-c2000_22.6.0.LTS/include/linkage.h:
+
+C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stdint.h:
+
+C:/ti/ti-cgt-c2000_22.6.0.LTS/include/_stdint40.h:
+
+C:/ti/ti-cgt-c2000_22.6.0.LTS/include/sys/stdint.h:
+
+C:/ti/ti-cgt-c2000_22.6.0.LTS/include/sys/cdefs.h:
+
+C:/ti/ti-cgt-c2000_22.6.0.LTS/include/sys/_types.h:
+
+C:/ti/ti-cgt-c2000_22.6.0.LTS/include/machine/_types.h:
+
+C:/ti/ti-cgt-c2000_22.6.0.LTS/include/machine/_stdint.h:
+
+C:/ti/ti-cgt-c2000_22.6.0.LTS/include/sys/_stdint.h:
+
+../Hardware/Platform/device/driverlib/inc/hw_fsi.h:
+
+../Hardware/Platform/device/driverlib/inc/hw_memmap.h:
+
+../Hardware/Platform/device/driverlib/inc/hw_types.h:
+
+../Hardware/Platform/device/driverlib/cpu.h:
+
+../Hardware/Platform/device/driverlib/debug.h:
+
+../Hardware/Platform/device/driverlib/hw_reg_inclusive_terminology.h:
+

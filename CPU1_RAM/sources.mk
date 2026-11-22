@@ -119,5 +119,13 @@ GEN_OPTS__QUOTED :=
 # Every subdirectory with source files must be described here
 SUBDIRS := \
 . \
-device \
+Hardware/Drivers \
+Hardware/Hal \
+Hardware/Platform \
+Hardware/Platform/device \
+Hardware/Platform/device/driverlib \
+Hardware/Platform/device/driverlib/ccs/Debug \
+Hardware/Platform/device/driverlib/ccs/Release \
+Policy \
+interface \
 

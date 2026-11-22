@@ -2,7 +2,7 @@
 
 syscfg/board.obj: syscfg/board.c
 syscfg/board.obj: syscfg/board.h
-syscfg/board.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element/device/driverlib.h
+syscfg/board.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/driverlib.h
 syscfg/board.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_memmap.h
 syscfg/board.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/adc.h
 syscfg/board.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stdbool.h
@@ -88,14 +88,14 @@ syscfg/board.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/spi.h
 syscfg/board.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_spi.h
 syscfg/board.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/version.h
 syscfg/board.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/driver_inclusive_terminology_mapping.h
-syscfg/board.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element/device/device.h
+syscfg/board.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/device.h
 syscfg/board.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stddef.h
 
 syscfg/board.c:
 
 syscfg/board.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element/device/driverlib.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/driverlib.h:
 
 C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_memmap.h:
 
@@ -267,7 +267,7 @@ C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/version.h:
 
 C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/driver_inclusive_terminology_mapping.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element/device/device.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/device.h:
 
 C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stddef.h:
 
