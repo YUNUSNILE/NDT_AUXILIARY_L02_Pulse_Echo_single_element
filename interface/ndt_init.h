@@ -29,6 +29,7 @@
 #include <stdint.h>
 #include "Policy/ndt_config.h"
 #include "ndt_store.h"
+#include "ndt_log.h"
 
 /* ═══════════════════════════════════════════════════════════════════════════
  * Shared state
@@ -48,6 +49,13 @@ extern volatile uint16_t g_summaryStream[NDT_SUMMARY_STREAM_LEN];
 /** Pre-serialised info stream for the record now in RAM (cmd 0x0A). */
 extern volatile uint16_t g_infoStream[NDT_INFO_STREAM_LEN];
 
+/** One fetched log entry, for I2CB cmd 0x0E (byte values).
+ *
+ * Unlike g_infoStream, which the ISR serialises itself, this is filled by the
+ * main loop when a 0x0D fetch is served — the fill reads the EEPROM, which the
+ * ISR must not do. The ISR only ever reads this buffer. */
+extern volatile uint16_t g_logStream[NDT_LOG_STREAM_LEN];
+
 /* ═══════════════════════════════════════════════════════════════════════════
  * API
  * ═══════════════════════════════════════════════════════════════════════════ */
@@ -58,7 +66,7 @@ extern volatile uint16_t g_infoStream[NDT_INFO_STREAM_LEN];
  * finally the watchdog.
  *
  * Does not enable global interrupts — the caller does that once the state
- * machine is wired, because the I2CB ISR posts into its event queue.
+ * machine is wired, because the I2CB ISR posts requests into it.
  */
 void NDT_initAll(void);
 

@@ -1,31 +1,15 @@
-/* Record store on the M24M01E.
- *
- * Slot layout (little-endian; unlisted bytes don't-care):
- *   page 0 metadata: [0]'N' [1]'E' [2]version [4..5]cmd_id [6]channel
- *     [7]trip_flags [8..11]t_ns [12..13]range_cm [14..15]peak [16..17]samples
- *     [18..19]sample_period_ns [20..23]seq [24..25]status_flags
- *     [26..27]checksum (additive uint16 over all samples) [28..29]trig_index
- *   pages 1..8: 1024 samples, little-endian uint16
- *
- * C28x: uint8_t is a 16-bit container, so every byte is masked with 0xFF both
- * ways — and why staging is ONE page, not one record (a 2080-byte record would
- * cost 2080 words of the 8192-word .bss). */
-
 #include <stddef.h>
 #include "ndt_store.h"
 #include "ndt_init.h"
-#include "Hardware/Hal/ndt_mcu.h"   /* watchdog service, once per page write */
+#include "Hardware/Hal/ndt_mcu.h"
 
-#define META_LEN        NDT_STORE_META_BYTES   /* 32 */
-#define STORE_MAGIC0    (0x4Eu)   /* 'N' */
-#define STORE_MAGIC1    (0x45u)   /* 'E' */
+#define META_LEN        NDT_STORE_META_BYTES
+#define STORE_MAGIC0    (0x4Eu)
+#define STORE_MAGIC1    (0x45u)
 
-/* Version 3: the slot stride went from one page to nine, so parts written by
- * an earlier build must read as blank rather than as records. */
 #define STORE_VERSION   (0x03u)
 
-/* Static, not a local: .stack is only 0x200 words. Single-context by contract
- * (see ndt_store.h), so there is nothing to re-enter. */
+/* Static, not a local: .stack is only 0x200 words. */
 static uint8_t s_stage[NDT_STORE_PAGE_SIZE];
 
 static void put16(uint8_t *p, uint16_t v)
@@ -55,7 +39,6 @@ static uint32_t get32(const uint8_t *p)
          | ((uint32_t)(p[3] & 0xFFu) << 24);
 }
 
-/* Anything the store cannot act on differently collapses to ERR_IO. */
 static ndt_store_status_t map_dev(m24m01e_status_t s)
 {
     switch (s) {
@@ -80,7 +63,6 @@ static uint16_t env_checksum(const uint16_t *data)
     return (uint16_t)(sum & 0xFFFFu);
 }
 
-/* Samples per EEPROM page. Each sample is two bytes. */
 #define SAMPLES_PER_PAGE  (NDT_STORE_PAGE_SIZE / 2u)
 
 static ndt_store_status_t write_data_page(ndt_store_t *st, uint16_t slot,
@@ -117,8 +99,6 @@ static ndt_store_status_t read_data_page(ndt_store_t *st, uint16_t slot,
     return NDT_STORE_OK;
 }
 
-/* OK (valid record), ERR_NOT_FOUND (blank / bad magic), or an IO status.
- * All outputs are optional. */
 static ndt_store_status_t read_meta(ndt_store_t *st, uint16_t slot,
                                     ndt_env_info_t *info, uint32_t *seq,
                                     uint16_t *checksum)
@@ -165,9 +145,6 @@ ndt_store_status_t ndt_store_init(ndt_store_t *st, m24m01e_t *dev)
     st->cursor   = 0u;
     st->next_seq = 1u;
 
-    /* Directory scan: recover where the ring left off. A bus error is reported
-     * but still leaves the cursor usable; the caller treats failure as "no
-     * storage" and carries on. */
     for (s = 0u; s < NDT_STORE_SLOT_COUNT; ++s)
     {
         uint32_t seq;
@@ -186,8 +163,6 @@ ndt_store_status_t ndt_store_init(ndt_store_t *st, m24m01e_t *dev)
 
     st->next_seq = max_seq + 1u;
 
-    /* Append after the newest record; fall back to the first free slot on a
-     * never-used or partially erased part. */
     if (newest >= 0) {
         st->cursor = (uint16_t)(((uint16_t)newest + 1u) % NDT_STORE_SLOT_COUNT);
     } else if (firstFree >= 0) {
@@ -215,15 +190,11 @@ ndt_store_status_t ndt_store_save_record(ndt_store_t *st,
 
     target = st->cursor;
 
-    /* Samples first, metadata last: the scan keys on page 0's magic, so a save
-     * interrupted by a reset leaves no half-formed record behind. */
     for (page = 0u; page < NDT_STORE_DATA_PAGES; ++page)
     {
         rc = write_data_page(st, target, page,
                              &data[(uint32_t)page * SAMPLES_PER_PAGE]);
 
-        /* Each page is a transfer plus up to 5 ms of write cycle; nine of them
-         * are ~97 ms, half the watchdog timeout. */
         ndt_mcu_wd_service();
 
         if (rc != NDT_STORE_OK) { return rc; }
@@ -245,7 +216,7 @@ ndt_store_status_t ndt_store_save_record(ndt_store_t *st,
     put32(&s_stage[20], st->next_seq);
     put16(&s_stage[24], status_flags);
     put16(&s_stage[26], env_checksum(data));
-    put16(&s_stage[28], NDT_REC_PRE_SAMPLES);   /* crossing index */
+    put16(&s_stage[28], NDT_REC_PRE_SAMPLES);
 
     rc = map_dev(m24m01e_write(st->dev, slot_addr(target),
                                s_stage, META_LEN));
@@ -275,7 +246,7 @@ ndt_store_status_t ndt_store_load_slot(ndt_store_t *st, uint16_t slot,
     rc = read_meta(st, slot, info, NULL, &stored_ck);
     if (rc != NDT_STORE_OK) { return rc; }
 
-    if (data == NULL) { return NDT_STORE_OK; }   /* metadata-only query */
+    if (data == NULL) { return NDT_STORE_OK; }
 
     for (i = 0u; i < NDT_STORE_DATA_PAGES; ++i) {
         rc = read_data_page(st, slot, i,
@@ -287,8 +258,6 @@ ndt_store_status_t ndt_store_load_slot(ndt_store_t *st, uint16_t slot,
     return (env_checksum(data) == stored_ck) ? NDT_STORE_OK
                                              : NDT_STORE_ERR_CORRUPT;
 }
-
-/* I2CB serialisation — one byte value per array element. */
 
 void ndt_store_summary_to_stream(const ndt_sweep_result_t *res,
                                  uint16_t status_flags,
@@ -306,9 +275,6 @@ void ndt_store_summary_to_stream(const ndt_sweep_result_t *res,
     out[3]  = (uint16_t)((status_flags       >> 8) & 0xFFu);
     out[4]  = (uint16_t)( res->count               & 0xFFu);
     out[5]  = (uint16_t)((res->count         >> 8) & 0xFFu);
-    /* Bytes 6..9 held `dropped` and `truncated`; neither can arise under the
-     * ring/record scheme, so they now carry `early` and `timedout` at the same
-     * offsets and widths. */
     out[6]  = (uint16_t)( res->early               & 0xFFu);
     out[7]  = (uint16_t)((res->early         >> 8) & 0xFFu);
     out[8]  = (uint16_t)( res->timedout            & 0xFFu);
@@ -318,7 +284,6 @@ void ndt_store_summary_to_stream(const ndt_sweep_result_t *res,
     out[12] = (uint16_t)( res->channels_done       & 0xFFu);
     out[13] = (uint16_t)((res->channels_done >> 8) & 0xFFu);
 
-    /* 0 or 1 — one record per channel. */
     for (i = 0u; i < NDT_CH_COUNT; i++) {
         out[14u + i] = (uint16_t)(res->per_ch[i] & 0xFFu);
     }
@@ -326,8 +291,6 @@ void ndt_store_summary_to_stream(const ndt_sweep_result_t *res,
     out[22] = (uint16_t)( (uint16_t)SAMPLE_PERIOD_NS        & 0xFFu);
     out[23] = (uint16_t)(((uint16_t)SAMPLE_PERIOD_NS  >> 8) & 0xFFu);
 
-    /* Slots save_first_slot .. save_first_slot + save_count - 1, modulo
-     * NDT_STORE_SLOT_COUNT; both zero only before the first channel is saved. */
     out[24] = (uint16_t)( save_first_slot       & 0xFFu);
     out[25] = (uint16_t)((save_first_slot >> 8) & 0xFFu);
     out[26] = (uint16_t)( save_count           & 0xFFu);
@@ -352,10 +315,8 @@ void ndt_store_info_to_stream(const ndt_env_info_t *info,
     out[10] = (uint16_t)( info->peak              & 0xFFu);
     out[11] = (uint16_t)((info->peak        >> 8) & 0xFFu);
     out[12] = (uint16_t)( info->trip_flags        & 0xFFu);
-    out[13] = 0u;                                  /* pad */
+    out[13] = 0u;
 
-    /* From the record, not from the build: a loaded record carries the geometry
-     * it was written with. */
     out[14] = (uint16_t)( info->samples           & 0xFFu);
     out[15] = (uint16_t)((info->samples     >> 8) & 0xFFu);
     out[16] = (uint16_t)( info->trig_index        & 0xFFu);

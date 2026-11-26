@@ -46,6 +46,7 @@
 "./Policy/ndt_trigger.obj"
 "./interface/ndt_acq.obj"
 "./interface/ndt_init.obj"
+"./interface/ndt_log.obj"
 "./interface/ndt_store.obj"
 "./interface/ndt_sweep.obj"
 "C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/ccs/Debug/driverlib.lib"

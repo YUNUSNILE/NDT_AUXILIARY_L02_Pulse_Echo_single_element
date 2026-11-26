@@ -1,23 +1,15 @@
-/* M24M01E-F 1-Mbit I2C EEPROM — chip-level driver only, no record format.
- * ST datasheet DS13858 Rev 4. */
-
 #include "m24m01e.h"
 
-/* Device-select codes (Table 9):
- *   memory  1010 C2 C1 A16 -> 0x50 | (ce << 1) | A16
- *   feature 1011 C2 C1 X   -> 0x58 | (ce << 1) */
-#define DSEL_MEM_BASE      (0x50u)  /* 1010 000b */
-#define DSEL_FEATURE_BASE  (0x58u)  /* 1011 000b */
+#define DSEL_MEM_BASE      (0x50u)
+#define DSEL_FEATURE_BASE  (0x58u)
 
-/* First-address-byte selectors for feature access (Table 10). */
-#define FA_DTI     (0xE0u) // Device Type Identifier
-#define FA_CDA     (0xC0u) // Configurable device address
-#define FA_SWP     (0xA0u) // Software write protection
-#define FA_ID      (0x00u) // Identification page
-#define FA_ID_LOCK (0x60u) // Identification page lock
+#define FA_DTI     (0xE0u)
+#define FA_CDA     (0xC0u)
+#define FA_SWP     (0xA0u)
+#define FA_ID      (0x00u)
+#define FA_ID_LOCK (0x60u)
 
 #define DEFAULT_POLL_TRIES (32u)
-
 
 static inline uint8_t mem_dsel7(const m24m01e_t *dev, uint32_t addr)
 {
@@ -50,7 +42,6 @@ m24m01e_status_t m24m01e_init(m24m01e_t *dev, const m24m01e_io_t *io, uint8_t ce
     return M24M01E_OK;
 }
 
-/* Address-only transaction: an ACK means the device is present. */
 m24m01e_status_t m24m01e_probe(m24m01e_t *dev)
 {
     if (dev == NULL) return M24M01E_ERR_PARAM;
@@ -58,7 +49,6 @@ m24m01e_status_t m24m01e_probe(m24m01e_t *dev)
     return map_io(rc);
 }
 
-/* ACK polling until the internal write cycle completes. */
 m24m01e_status_t m24m01e_wait_ready(m24m01e_t *dev)
 {
     if (dev == NULL) return M24M01E_ERR_PARAM;
@@ -83,7 +73,6 @@ m24m01e_status_t m24m01e_read(m24m01e_t *dev, uint32_t addr,
     if (addr > M24M01E_ADDR_MAX)                     return M24M01E_ERR_RANGE;
     if ((uint32_t)(addr + len) > M24M01E_SIZE_BYTES) return M24M01E_ERR_RANGE;
 
-    /* A16 lives in the device-select byte, so restart at the 64 KB edge. */
     while (len > 0u) {
         uint32_t half_end = ((addr >> 16) + 1u) << 16;
         uint32_t chunk    = half_end - addr;
@@ -123,7 +112,6 @@ static m24m01e_status_t write_page_chunk(m24m01e_t *dev, uint32_t addr,
     int rc = dev->io.write(dev->io.ctx, mem_dsel7(dev, addr),
                            frame, (uint16_t)(len + 2u));
     if (rc != 0) {
-        /* A NACK here normally means write protection is enabled. */
         return (rc == M24M01E_ERR_NACK) ? M24M01E_ERR_WRITE_PROTECT
                                         : M24M01E_ERR_IO;
     }
@@ -138,7 +126,6 @@ m24m01e_status_t m24m01e_write(m24m01e_t *dev, uint32_t addr,
     if (addr > M24M01E_ADDR_MAX)                     return M24M01E_ERR_RANGE;
     if ((uint32_t)(addr + len) > M24M01E_SIZE_BYTES) return M24M01E_ERR_RANGE;
 
-    /* Writes may not cross a page boundary. */
     while (len > 0u) {
         uint32_t page_room = M24M01E_PAGE_SIZE - (addr % M24M01E_PAGE_SIZE);
         uint32_t chunk     = (page_room < len) ? page_room : (uint32_t)len;
@@ -157,8 +144,6 @@ m24m01e_status_t m24m01e_write_byte(m24m01e_t *dev, uint32_t addr, uint8_t val)
 {
     return m24m01e_write(dev, addr, &val, 1u);
 }
-
-/* Identification page: a separate 256-byte area reached through FA_ID. */
 
 m24m01e_status_t m24m01e_id_page_read(m24m01e_t *dev, uint8_t offset,
                                       uint8_t *buf, size_t len)
@@ -195,12 +180,11 @@ m24m01e_status_t m24m01e_id_page_write(m24m01e_t *dev, uint8_t offset,
     return m24m01e_wait_ready(dev);
 }
 
-/* Irreversible. */
 m24m01e_status_t m24m01e_id_page_lock(m24m01e_t *dev)
 {
     if (dev == NULL) return M24M01E_ERR_PARAM;
 
-    uint8_t frame[3] = { FA_ID_LOCK, 0x00u, 0x02u };   /* 0x02 = lock */
+    uint8_t frame[3] = { FA_ID_LOCK, 0x00u, 0x02u };
     int rc = dev->io.write(dev->io.ctx, feature_dsel7(dev), frame, 3u);
     if (rc != 0) {
         return (rc == M24M01E_ERR_NACK) ? M24M01E_ERR_WRITE_PROTECT
@@ -209,7 +193,6 @@ m24m01e_status_t m24m01e_id_page_lock(m24m01e_t *dev)
     return m24m01e_wait_ready(dev);
 }
 
-/* Needs a no-STOP probe: a locked page answers with a NACK. */
 m24m01e_status_t m24m01e_id_page_is_locked(m24m01e_t *dev, bool *locked)
 {
     if (dev == NULL || locked == NULL) return M24M01E_ERR_PARAM;

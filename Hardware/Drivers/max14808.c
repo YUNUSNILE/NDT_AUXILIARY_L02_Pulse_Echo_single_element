@@ -1,5 +1,3 @@
-/* MAX14808/MAX14809 octal three-level / quad five-level HV 2A pulser with T/R
- * switch. All timings below cite datasheet Rev 2, Jan 2014. */
 #include "max14808.h"
 
 static void _write_mode_pins(max14808_dev_t *dev, max14808_mode_t mode)
@@ -20,7 +18,6 @@ static void _write_cc_pins(max14808_dev_t *dev, max14808_current_t current)
     dev->gpio_write(dev->pins.cc1, cc1);
 }
 
-/* ch_idx is 0-indexed. */
 static void _write_channel(max14808_dev_t *dev, uint8_t ch_idx, uint8_t dinp, uint8_t dinn)
 {
     if (dev->pins.dinp[ch_idx] != MAX14808_PIN_NC) {
@@ -42,7 +39,6 @@ static void _decode_3level(max14808_3level_out_t state, uint8_t *dinp, uint8_t *
     }
 }
 
-/* x = channels 1-4, y = channels 5-8. */
 static void _decode_5level(max14808_5level_out_t state,
                             uint8_t *dinnx, uint8_t *dinpx, uint8_t *dinny)
 {
@@ -85,14 +81,12 @@ max14808_err_t max14808_init(max14808_dev_t            *dev,
         _write_channel(dev, i, 0u, 0u);
     }
 
-    /* LDO_EN low = internal LDO enabled. */
     if (dev->pins.ldo_en != MAX14808_PIN_NC) {
         dev->gpio_write(dev->pins.ldo_en, 0u);
     }
 
     _write_cc_pins(dev, MAX14808_CURRENT_2A);
 
-    /* SYNC low = transparent mode. */
     if (dev->pins.sync != MAX14808_PIN_NC) {
         dev->gpio_write(dev->pins.sync, 0u);
     }
@@ -111,10 +105,10 @@ max14808_err_t max14808_set_mode(max14808_dev_t *dev, max14808_mode_t mode)
     if (mode != MAX14808_MODE_SHUTDOWN &&
         dev->current_mode == MAX14808_MODE_SHUTDOWN)
     {
-        dev->delay_us(100u);   /* tEN1: outputs valid 100 us after shutdown */
+        dev->delay_us(100u);
     }
     else if (mode == MAX14808_MODE_SHUTDOWN) {
-        dev->delay_us(10u);    /* tDIS1 */
+        dev->delay_us(10u);
     }
 
     dev->current_mode = mode;
@@ -144,9 +138,9 @@ max14808_err_t max14808_set_sync_mode(max14808_dev_t *dev, max14808_sync_mode_t 
     dev->sync_mode = mode;
 
     if (mode != MAX14808_SYNC_TRANSPARENT) {
-        dev->delay_us(4u);     /* tEN3 */
+        dev->delay_us(4u);
     } else {
-        dev->delay_us(1u);     /* tDIS3 is 500 ns, rounded up */
+        dev->delay_us(1u);
     }
 
     return MAX14808_OK;
@@ -177,13 +171,11 @@ max14808_err_t max14808_set_channel_5level(max14808_dev_t       *dev,
     uint8_t dinnx, dinpx, dinny;
     _decode_5level(state, &dinnx, &dinpx, &dinny);
 
-    /* Pairs 1-4 drive channels 1-4 (x) together with 5-8 (y). */
     uint8_t idx_x = (uint8_t)(pair - 1u);
     uint8_t idx_y = (uint8_t)(pair - 1u + 4u);
 
     _write_channel(dev, idx_x, dinpx, dinnx);
 
-    /* DINNy selects the supply; DINPy is don't-care, driven low. */
     if (dev->pins.dinn[idx_y] != MAX14808_PIN_NC) {
         dev->gpio_write(dev->pins.dinn[idx_y], dinny);
     }
@@ -213,7 +205,6 @@ max14808_err_t max14808_set_internal_ldo(max14808_dev_t *dev, bool enable)
     if (!dev) return MAX14808_ERR_NULL;
 
     if (dev->pins.ldo_en != MAX14808_PIN_NC) {
-        /* Inverted: LDO_EN high disables the internal LDO. */
         dev->gpio_write(dev->pins.ldo_en, enable ? 0u : 1u);
     }
     return MAX14808_OK;
@@ -224,7 +215,6 @@ max14808_err_t max14808_read_thermal(max14808_dev_t *dev, bool *overtemp)
     if (!dev || !overtemp) return MAX14808_ERR_NULL;
     if (dev->pins.thp == MAX14808_PIN_NC) return MAX14808_ERR_PARAM;
 
-    /* THP is open-drain, pulled low when Tj > +150 C. */
     *overtemp = (dev->gpio_read(dev->pins.thp) == 0u);
     return MAX14808_OK;
 }
@@ -240,11 +230,10 @@ max14808_err_t max14808_enter_receive_mode(max14808_dev_t *dev, bool enable_tr)
         if (dev->variant == MAX14808_VARIANT_14809) {
             return MAX14808_ERR_VARIANT;
         }
-        /* DINP=DINN=1 on every channel: damp on, T/R switch on. */
         for (uint8_t i = 0u; i < 8u; i++) {
             _write_channel(dev, i, 1u, 1u);
         }
-        dev->delay_us(2u);     /* tONTRSW is 1.2 us max */
+        dev->delay_us(2u);
     } else {
         for (uint8_t i = 0u; i < 8u; i++) {
             _write_channel(dev, i, 0u, 0u);
@@ -254,7 +243,6 @@ max14808_err_t max14808_enter_receive_mode(max14808_dev_t *dev, bool enable_tr)
     return MAX14808_OK;
 }
 
-/* Caller must have turned the T/R switches off >= 3 us before this. */
 max14808_err_t max14808_pulse_burst(max14808_dev_t *dev,
                                     uint8_t         ch_mask,
                                     uint16_t        half_periods,
@@ -282,7 +270,6 @@ max14808_err_t max14808_pulse_burst(max14808_dev_t *dev,
         high_phase = !high_phase;
     }
 
-    /* Clamp to end the burst. */
     for (uint8_t ch = 0u; ch < 8u; ch++) {
         if (ch_mask & (1u << ch)) {
             _write_channel(dev, ch, 0u, 0u);

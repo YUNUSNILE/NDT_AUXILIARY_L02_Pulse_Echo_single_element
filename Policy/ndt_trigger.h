@@ -12,16 +12,20 @@
  *
  * ── The two paths, and why they differ ───────────────────────────────────
  * A trigger reaches the machine one of two ways, and the difference is not
- * cosmetic — it is forced by the event queue's single-producer rule
+ * cosmetic — it is forced by the single-producer rule on ndt_sm_post()
  * (see ndt_sm.h):
  *
  *   commanded  ndt_trigger_command() runs in the I2CB ISR and posts
  *              NDT_EV_TRIGGER. The ISR remains the ONLY producer, so the
- *              lock-free ring keeps its guarantee.
+ *              flag handoff keeps its guarantee. The post is refused outright
+ *              if the machine is not IDLE — a commanded sweep is never held
+ *              until the current one finishes.
  *
  *   periodic   ndt_trigger_due() is POLLED by the state machine in IDLE,
  *              main-loop context, and never posts. A timer ISR posting here
- *              would make the ring two-producer and break it.
+ *              would make it two-producer and break it. Being polled in IDLE
+ *              is also what holds it to the same "busy means ignored" rule
+ *              without any check of its own.
  *
  * Both end at the same place — NDT_ST_FIRE with a command ID — and the
  * machine cannot tell them apart. That is the point.
@@ -73,6 +77,10 @@ bool ndt_trigger_due(uint16_t *cmd_id);
  * a master command must not be able to insert an extra sweep into a fixed
  * schedule. The drop happens here rather than in the state machine so that
  * "who may fire this board" is answerable from one file.
+ *
+ * Note this is a separate refusal from the machine's own: even when the build
+ * accepts commands, the post is ignored unless the machine is IDLE. This
+ * function decides WHO may fire; ndt_sm_post() decides WHETHER NOW.
  *
  * @param cmd_id 16-bit command ID; every record of the sweep is stamped with it.
  */

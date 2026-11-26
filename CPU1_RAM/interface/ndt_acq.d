@@ -13,15 +13,16 @@ interface/ndt_acq.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/sys/_types.h
 interface/ndt_acq.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/machine/_types.h
 interface/ndt_acq.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/machine/_stdint.h
 interface/ndt_acq.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/sys/_stdint.h
-interface/ndt_acq.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Policy/ndt_config.h
+interface/ndt_acq.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Policy/ndt_config.h
 interface/ndt_acq.obj: ../interface/ndt_init.h
 interface/ndt_acq.obj: ../interface/ndt_store.h
-interface/ndt_acq.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Drivers/m24m01e.h
+interface/ndt_acq.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Drivers/m24m01e.h
 interface/ndt_acq.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stddef.h
 interface/ndt_acq.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_types.h
-interface/ndt_acq.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Hal/ndt_mcu.h
-interface/ndt_acq.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Hal/ndt_afe.h
-interface/ndt_acq.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/driverlib.h
+interface/ndt_acq.obj: ../interface/ndt_log.h
+interface/ndt_acq.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Hal/ndt_mcu.h
+interface/ndt_acq.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Hal/ndt_afe.h
+interface/ndt_acq.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/driverlib.h
 interface/ndt_acq.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_memmap.h
 interface/ndt_acq.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/adc.h
 interface/ndt_acq.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_adc.h
@@ -95,7 +96,7 @@ interface/ndt_acq.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/s
 interface/ndt_acq.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_spi.h
 interface/ndt_acq.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/version.h
 interface/ndt_acq.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/driver_inclusive_terminology_mapping.h
-interface/ndt_acq.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/device.h
+interface/ndt_acq.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/device.h
 interface/ndt_acq.obj: syscfg/board.h
 
 ../interface/ndt_acq.c:
@@ -124,23 +125,25 @@ C:/ti/ti-cgt-c2000_22.6.0.LTS/include/machine/_stdint.h:
 
 C:/ti/ti-cgt-c2000_22.6.0.LTS/include/sys/_stdint.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Policy/ndt_config.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Policy/ndt_config.h:
 
 ../interface/ndt_init.h:
 
 ../interface/ndt_store.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Drivers/m24m01e.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Drivers/m24m01e.h:
 
 C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stddef.h:
 
 C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_types.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Hal/ndt_mcu.h:
+../interface/ndt_log.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Hal/ndt_afe.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Hal/ndt_mcu.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/driverlib.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Hal/ndt_afe.h:
+
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/driverlib.h:
 
 C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_memmap.h:
 
@@ -288,7 +291,7 @@ C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/version.h:
 
 C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/driver_inclusive_terminology_mapping.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/device.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/device.h:
 
 syscfg/board.h:
 

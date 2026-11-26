@@ -4,7 +4,7 @@ Hardware/Platform/ndt_i2cb.obj: ../Hardware/Platform/ndt_i2cb.c
 Hardware/Platform/ndt_i2cb.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stddef.h
 Hardware/Platform/ndt_i2cb.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/_ti_config.h
 Hardware/Platform/ndt_i2cb.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/linkage.h
-Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/driverlib.h
+Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/driverlib.h
 Hardware/Platform/ndt_i2cb.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_memmap.h
 Hardware/Platform/ndt_i2cb.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/adc.h
 Hardware/Platform/ndt_i2cb.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stdbool.h
@@ -88,14 +88,14 @@ Hardware/Platform/ndt_i2cb.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/dr
 Hardware/Platform/ndt_i2cb.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_spi.h
 Hardware/Platform/ndt_i2cb.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/version.h
 Hardware/Platform/ndt_i2cb.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/driver_inclusive_terminology_mapping.h
-Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/device.h
-Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Policy/ndt_config.h
+Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/device.h
+Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Policy/ndt_config.h
 Hardware/Platform/ndt_i2cb.obj: ../Hardware/Platform/ndt_i2cb.h
-Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/interface/ndt_acq.h
-Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/interface/ndt_store.h
-Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Drivers/m24m01e.h
-Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Policy/ndt_sm.h
-Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Policy/ndt_trigger.h
+Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/interface/ndt_acq.h
+Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/interface/ndt_store.h
+Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Drivers/m24m01e.h
+Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Policy/ndt_sm.h
+Hardware/Platform/ndt_i2cb.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Policy/ndt_trigger.h
 
 ../Hardware/Platform/ndt_i2cb.c:
 
@@ -105,7 +105,7 @@ C:/ti/ti-cgt-c2000_22.6.0.LTS/include/_ti_config.h:
 
 C:/ti/ti-cgt-c2000_22.6.0.LTS/include/linkage.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/driverlib.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/driverlib.h:
 
 C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_memmap.h:
 
@@ -273,19 +273,19 @@ C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/version.h:
 
 C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/driver_inclusive_terminology_mapping.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/device.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/device.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Policy/ndt_config.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Policy/ndt_config.h:
 
 ../Hardware/Platform/ndt_i2cb.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/interface/ndt_acq.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/interface/ndt_acq.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/interface/ndt_store.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/interface/ndt_store.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Drivers/m24m01e.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Drivers/m24m01e.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Policy/ndt_sm.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Policy/ndt_sm.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Policy/ndt_trigger.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Policy/ndt_trigger.h:
 

@@ -1,6 +1,3 @@
-/* F280025 adapter for the analog front-end port: AD8334 + TLV9354 enables and
- * gain pins, supply taps on ADCA SOC4-8, per-channel receive retarget. */
-
 #include "Policy/ndt_config.h"
 
 #if (NDT_MCU == NDT_MCU_F28002X)
@@ -10,7 +7,6 @@
 #include "driverlib.h"
 #include "device.h"
 
-/* Guarded only to keep the build warning-clean when the taps are off. */
 #if (NDT_TAPS_ENABLED != 0)
 static const uint16_t g_tapExpected[NUM_TAPS] = {
     MV_TO_COUNTS(2912U), MV_TO_COUNTS(1714U), MV_TO_COUNTS(1750U),
@@ -27,8 +23,8 @@ static const ADC_SOCNumber g_tapSoc[NUM_TAPS] = {
 #endif
 
 typedef struct {
-    uint16_t adc;   /* NDT_RX_ADCA or NDT_RX_ADCC */
-    uint16_t chan;  /* ADCIN index */
+    uint16_t adc;
+    uint16_t chan;
 } ndt_rx_map_t;
 
 static const ndt_rx_map_t k_rxMap[NDT_CH_COUNT] = NDT_RX_MAP_INIT;
@@ -55,9 +51,6 @@ static bool afe_tapInRange(uint16_t meas, uint16_t expected)
 uint16_t ndt_afe_check_supplies(volatile uint16_t *taps, uint16_t n)
 {
 #if (NDT_TAPS_ENABLED == 0)
-    /* Report the rails present so NDT_ST_FIRE proceeds, and publish zeros so a
-     * master reading the TAPS stream sees "not measured", not stale counts.
-     * No SOC is forced, so the ADCINT2 spin below is never reached. */
     uint16_t i;
 
     if (taps != NULL)
@@ -76,8 +69,6 @@ uint16_t ndt_afe_check_supplies(volatile uint16_t *taps, uint16_t n)
         ADC_FORCE_SOC4 | ADC_FORCE_SOC5 | ADC_FORCE_SOC6 |
         ADC_FORCE_SOC7 | ADC_FORCE_SOC8);
 
-    /* ADCINT2 is sourced from EOC8 and enabled in SysConfig, so it does latch;
-     * five 640 ns windows plus conversions is well under 10 us. */
     while (ADC_getInterruptStatus(ADCA_BASE, ADC_INT_NUMBER2) == false) { }
     ADC_clearInterruptStatus(ADCA_BASE, ADC_INT_NUMBER2);
 
@@ -93,7 +84,7 @@ uint16_t ndt_afe_check_supplies(volatile uint16_t *taps, uint16_t n)
         }
     }
     return flags;
-#endif /* NDT_TAPS_ENABLED */
+#endif
 }
 
 uint32_t ndt_afe_rx_base(uint16_t ch)
@@ -102,9 +93,6 @@ uint32_t ndt_afe_rx_base(uint16_t ch)
     return (k_rxMap[ch].adc == NDT_RX_ADCA) ? ADCA_BASE : ADCC_BASE;
 }
 
-/* ACQPS 16 => tSH = (16+1) x 10 ns = 170 ns; tEOC at ADCCLK:SYSCLK = 8 is
- * 810 ns (SPRSP45C Table 6-14). 980 ns of the 1000 ns pacer slot: ACQPS 18
- * exactly fills it, 19 overruns. */
 uint32_t ndt_afe_rx_select(uint16_t ch)
 {
     uint32_t base;
@@ -119,4 +107,4 @@ uint32_t ndt_afe_rx_select(uint16_t ch)
     return base;
 }
 
-#endif /* NDT_MCU == NDT_MCU_F28002X */
+#endif

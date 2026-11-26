@@ -1,7 +1,7 @@
 # FIXED
 
 Hardware/Hal/pulser_max14808.obj: ../Hardware/Hal/pulser_max14808.c
-Hardware/Hal/pulser_max14808.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Policy/ndt_config.h
+Hardware/Hal/pulser_max14808.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Policy/ndt_config.h
 Hardware/Hal/pulser_max14808.obj: ../Hardware/Hal/ndt_pulser.h
 Hardware/Hal/pulser_max14808.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stdint.h
 Hardware/Hal/pulser_max14808.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/_ti_config.h
@@ -15,9 +15,9 @@ Hardware/Hal/pulser_max14808.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/machine/
 Hardware/Hal/pulser_max14808.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/sys/_stdint.h
 Hardware/Hal/pulser_max14808.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stdbool.h
 Hardware/Hal/pulser_max14808.obj: ../Hardware/Hal/ndt_mcu.h
-Hardware/Hal/pulser_max14808.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Drivers/max14808.h
+Hardware/Hal/pulser_max14808.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Drivers/max14808.h
 Hardware/Hal/pulser_max14808.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_types.h
-Hardware/Hal/pulser_max14808.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/driverlib.h
+Hardware/Hal/pulser_max14808.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/driverlib.h
 Hardware/Hal/pulser_max14808.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_memmap.h
 Hardware/Hal/pulser_max14808.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/adc.h
 Hardware/Hal/pulser_max14808.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_adc.h
@@ -91,12 +91,12 @@ Hardware/Hal/pulser_max14808.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/
 Hardware/Hal/pulser_max14808.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_spi.h
 Hardware/Hal/pulser_max14808.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/version.h
 Hardware/Hal/pulser_max14808.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/driver_inclusive_terminology_mapping.h
-Hardware/Hal/pulser_max14808.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/device.h
+Hardware/Hal/pulser_max14808.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/device.h
 Hardware/Hal/pulser_max14808.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stddef.h
 
 ../Hardware/Hal/pulser_max14808.c:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Policy/ndt_config.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Policy/ndt_config.h:
 
 ../Hardware/Hal/ndt_pulser.h:
 
@@ -124,11 +124,11 @@ C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stdbool.h:
 
 ../Hardware/Hal/ndt_mcu.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Drivers/max14808.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Drivers/max14808.h:
 
 C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_types.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/driverlib.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/driverlib.h:
 
 C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_memmap.h:
 
@@ -276,7 +276,7 @@ C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/version.h:
 
 C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/driver_inclusive_terminology_mapping.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/device.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/device.h:
 
 C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stddef.h:
 

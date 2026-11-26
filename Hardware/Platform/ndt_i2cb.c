@@ -1,5 +1,3 @@
-/* I2CB slave protocol — command parsing and stream serving, all ISR context. */
-
 #include <stddef.h>
 #include "driverlib.h"
 #include "device.h"
@@ -19,33 +17,38 @@
 #define CMD_SEL_ENV_INFO  (0x0Au)
 #define CMD_SEL_ENV_DATA  (0x0Bu)
 #define CMD_SET_THRESHOLD (0x0Cu)
-#define CMD_MAX           (0x0Cu)
+#define CMD_LOG_FETCH     (0x0Du)
+#define CMD_SEL_LOG       (0x0Eu)
+/* Raising CMD_MAX requires a matching k_paramLen row below: that array is
+ * sized [CMD_MAX + 1u] and indexed by the raw command byte, so a missing row
+ * is an out-of-bounds read in the ISR, not a compile error. */
+#define CMD_MAX           (0x0Eu)
 
-/* Parameter bytes per opcode; indexed lookup keeps the RX path branch-free.
- * CMD_NONE rejects retired opcodes instead of treating them as 0-parameter. */
 #define CMD_NONE          (0xFFu)
 
 static const uint16_t k_paramLen[CMD_MAX + 1u] = {
-    CMD_NONE,  /* 0x00 unused       */
-    2u,        /* 0x01 fire, 16-bit command ID */
-    1u,        /* 0x02 burst n      */
-    0u,        /* 0x03 status       */
-    CMD_NONE,  /* 0x04 retired      */
-    0u,        /* 0x05 taps         */
-    2u,        /* 0x06 save id      */
-    2u,        /* 0x07 load slot    */
-    CMD_NONE,  /* 0x08 retired      */
-    0u,        /* 0x09 summary      */
-    1u,        /* 0x0A record info       */
-    1u,        /* 0x0B record samples    */
-    2u         /* 0x0C threshold    */
+    CMD_NONE,
+    2u,
+    1u,
+    0u,
+    CMD_NONE,
+    0u,
+    2u,
+    2u,
+    CMD_NONE,
+    0u,
+    1u,
+    1u,
+    2u,
+    2u,
+    0u
 };
 
 typedef struct {
     const volatile uint16_t *src;
-    uint16_t                 bytes;     /* stream length in bytes */
-    bool                     wide;      /* true: uint16 LE per element */
-    bool                     lockable;  /* honour the capture freeze */
+    uint16_t                 bytes;
+    bool                     wide;
+    bool                     lockable;
 } tx_desc_t;
 
 static ndt_i2cb_streams_t s_str;
@@ -55,7 +58,6 @@ static volatile bool      s_txLock  = false;
 static volatile uint16_t  s_badCmd  = 0u;
 static volatile uint16_t  s_slot    = 0u;
 
-/* RX parser state */
 static volatile uint16_t  s_cmd     = 0u;
 static volatile uint16_t  s_need    = 0u;
 static volatile uint16_t  s_got     = 0u;
@@ -82,7 +84,7 @@ void ndt_i2cb_init(const ndt_i2cb_streams_t *streams)
     s_badCmd = 0u;
     s_slot   = 0u;
 
-    select_status();                       /* sane default before first cmd */
+    select_status();
 }
 
 void ndt_i2cb_lock_tx(bool locked)      { s_txLock = locked; }
@@ -93,8 +95,6 @@ static void apply_command(uint16_t cmd, uint16_t p0, uint16_t p1)
 {
     switch (cmd)
     {
-        /* Stream selection stays here: a master may issue the read
-         * immediately after the write, with no main-loop turn in between. */
         case CMD_SEL_STATUS:
             select_status();
             break;
@@ -103,7 +103,7 @@ static void apply_command(uint16_t cmd, uint16_t p0, uint16_t p1)
             s_tx.src      = s_str.taps;
             s_tx.bytes    = (uint16_t)(s_str.tap_count * 2u);
             s_tx.wide     = true;
-            s_tx.lockable = false;      /* readable during a sweep */
+            s_tx.lockable = false;
             s_txIdx       = 0u;
             break;
 
@@ -121,8 +121,6 @@ static void apply_command(uint16_t cmd, uint16_t p0, uint16_t p1)
             if (k >= s_str.env_count) { k = 0u; }
             s_slot = k;
 
-            /* Serialised here for the same reason; sixteen byte stores is a
-             * fraction of one I2C byte time at 400 kHz. */
             if ((s_str.env_info != NULL) && (s_str.info_stream != NULL))
             {
                 ndt_store_info_to_stream(&s_str.env_info[k],
@@ -151,9 +149,6 @@ static void apply_command(uint16_t cmd, uint16_t p0, uint16_t p1)
             break;
         }
 
-        /* Anything with a consequence becomes an event, handled in main-loop
-         * context. TRIGGER goes through ndt_trigger, which owns whether this
-         * build accepts a commanded sweep at all. */
         case CMD_TRIGGER:
             ndt_trigger_command((uint16_t)(p0 | (uint16_t)(p1 << 8)));
             break;
@@ -177,14 +172,25 @@ static void apply_command(uint16_t cmd, uint16_t p0, uint16_t p1)
                               (uint16_t)(p0 | (uint16_t)(p1 << 8)));
             break;
 
+        case CMD_LOG_FETCH:
+            (void)ndt_sm_post(NDT_EV_LOG_READ,
+                              (uint16_t)(p0 | (uint16_t)(p1 << 8)));
+            break;
+
+        case CMD_SEL_LOG:
+            s_tx.src      = s_str.log_stream;
+            s_tx.bytes    = s_str.log_len;
+            s_tx.wide     = false;
+            s_tx.lockable = true;
+            s_txIdx       = 0u;
+            break;
+
         default:
             s_badCmd++;
             break;
     }
 }
 
-/* Registered by SysConfig as INT_myI2CB. getInterruptSource() reports one
- * event per call, so the source is drained in a loop. */
 __interrupt void INT_myI2CB_ISR(void)
 {
     uint32_t src;
@@ -193,7 +199,7 @@ __interrupt void INT_myI2CB_ISR(void)
     {
         switch (src)
         {
-            case I2C_INTSRC_ADDR_TARGET:      /* new transaction opened */
+            case I2C_INTSRC_ADDR_TARGET:
                 s_txIdx = 0u;
                 s_need  = 0u;
                 s_got   = 0u;
@@ -205,7 +211,6 @@ __interrupt void INT_myI2CB_ISR(void)
 
                 if (s_need == 0u)
                 {
-                    /* Command byte. */
                     if ((d > CMD_MAX) || (d == 0u) ||
                         (k_paramLen[d] == CMD_NONE)) {
                         s_badCmd++;
@@ -219,7 +224,6 @@ __interrupt void INT_myI2CB_ISR(void)
                 }
                 else
                 {
-                    /* Parameter byte. */
                     s_par[s_got] = d;
                     s_got++;
                     if (s_got >= s_need) {
@@ -238,7 +242,7 @@ __interrupt void INT_myI2CB_ISR(void)
 
                 if ((s_txLock && s_tx.lockable) ||
                     (s_tx.src == NULL) || (len == 0u)) {
-                    b = 0x00FFu;                    /* buffer busy / unset */
+                    b = 0x00FFu;
                 } else if (s_tx.wide) {
                     uint16_t w = s_tx.src[idx >> 1u];
                     b = (idx & 1u) ? (uint16_t)((w >> 8u) & 0x00FFu)
@@ -250,7 +254,7 @@ __interrupt void INT_myI2CB_ISR(void)
                 I2C_putData(I2CB_BASE, b);
 
                 idx++;
-                s_txIdx = (idx >= len) ? 0u : idx;  /* wrap on overrun */
+                s_txIdx = (idx >= len) ? 0u : idx;
                 break;
             }
 
@@ -261,7 +265,6 @@ __interrupt void INT_myI2CB_ISR(void)
 
             case I2C_INTSRC_NO_ACK:
             case I2C_INTSRC_ARB_LOST:
-                /* Drop any partial command so the next transaction is clean. */
                 s_need  = 0u;
                 s_got   = 0u;
                 s_txIdx = 0u;

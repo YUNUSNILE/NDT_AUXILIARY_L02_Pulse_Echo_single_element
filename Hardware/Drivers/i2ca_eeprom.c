@@ -1,14 +1,8 @@
-/* m24m01e_io_t transport on F280025 I2CA, polled controller @ 400 kHz, FIFO off.
- * All calls block with iteration-budget timeouts and never hang.
- * C28x: uint8_t is a 16-bit container, so every byte crossing I2CDXR/I2CDRR
- * is masked with 0xFF. */
-
 #include "driverlib.h"
 #include "device.h"
 #include "m24m01e.h"
 #include "i2ca_eeprom.h"
 
-/* Poll-loop iteration budgets; one byte at 400 kHz is ~22.5 us. */
 #define I2CA_TIMEOUT_BYTE   200000UL
 #define I2CA_TIMEOUT_BUS    400000UL
 
@@ -36,7 +30,6 @@ static bool wait_bus_free(uint32_t base, uint32_t budget)
     return false;
 }
 
-/* Force STOP, clear sticky status. */
 static int i2ca_abort(uint32_t base, int rc)
 {
     I2C_sendStopCondition(base);
@@ -46,7 +39,6 @@ static int i2ca_abort(uint32_t base, int rc)
     return rc;
 }
 
-/* len==0 is an address-only probe (START, addr+W, STOP) for ACK polling. */
 int i2ca_ep_write(void *ctx, uint8_t addr7, const uint8_t *data, uint16_t len)
 {
     (void)ctx;
@@ -61,7 +53,7 @@ int i2ca_ep_write(void *ctx, uint8_t addr7, const uint8_t *data, uint16_t len)
     I2C_clearStatus(base, I2C_STS_NO_ACK | I2C_STS_ARB_LOST);
 
     I2C_sendStartCondition(base);
-    I2C_sendStopCondition(base);          /* auto-queues after the count */
+    I2C_sendStopCondition(base);
 
     for (i = 0U; i < len; i++) {
         if (!wait_flag_set(base, I2C_STS_TX_DATA_RDY, I2CA_TIMEOUT_BYTE))
@@ -91,7 +83,6 @@ int i2ca_ep_write_read(void *ctx, uint8_t addr7,
 
     if (!wait_bus_free(base, I2CA_TIMEOUT_BUS)) return -1;
 
-    /* Phase 1: address bytes, no STOP — a repeated start follows. */
     I2C_setTargetAddress(base, (uint16_t)addr7);
     I2C_setConfig(base, I2C_CONTROLLER_SEND_MODE);
     I2C_setDataCount(base, wlen);
@@ -106,13 +97,11 @@ int i2ca_ep_write_read(void *ctx, uint8_t addr7,
         I2C_putData(base, (uint16_t)(wdata[i] & 0x00FFU));
     }
 
-    /* ARDY: the last address byte must actually be out before the restart. */
     if (!wait_flag_set(base, I2C_STS_REG_ACCESS_RDY, I2CA_TIMEOUT_BYTE))
         return i2ca_abort(base, -1);
     if ((I2C_getStatus(base) & I2C_STS_NO_ACK) != 0U)
         return i2ca_abort(base, M24M01E_ERR_NACK);
 
-    /* Phase 2: repeated START in receive mode, STOP after rlen bytes. */
     I2C_setConfig(base, I2C_CONTROLLER_RECEIVE_MODE);
     I2C_setDataCount(base, rlen);
     I2C_sendStartCondition(base);

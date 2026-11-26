@@ -37,7 +37,7 @@ extern "C" {
  *        generated pin/peripheral configuration, and the timers.
  *
  * Leaves global interrupts DISABLED — the caller enables them once the state
- * machine is wired, because the I2CB ISR posts into its event queue.
+ * machine is wired, because the I2CB ISR posts requests into it.
  */
 void ndt_mcu_init(void);
 

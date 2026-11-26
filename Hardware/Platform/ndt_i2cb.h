@@ -21,10 +21,28 @@
  *   WRITE [0x0A][k]         select RECORD INFO      -> READ 18 bytes
  *   WRITE [0x0B][k]         select RECORD SAMPLES   -> READ 2048 bytes
  *   WRITE [0x0C][tL][tH]    set PPB trip threshold, in ADC counts
+ *   WRITE [0x0D][iL][iH]    fetch log entry i into the log stream, i = 0 is
+ *                           the NEWEST. Asynchronous: the main loop does the
+ *                           EEPROM read, so poll 0x03 until
+ *                           STATUS_EEPROM_BUSY clears (~2 ms) before 0x0E.
+ *                           Refused unless the machine is IDLE.
+ *   WRITE [0x0E]            select LOG stream       -> READ 20 bytes
  *   READ                    bytes of the selected stream, wrapping at length
  *
  * Commands 0x04 (8-channel waveform) and 0x08 (A-scan header) are retired:
  * neither data shape exists in a single-element pulse-echo build.
+ *
+ * ── Reading the event log ─────────────────────────────────────────────────
+ * 0x0D then 0x0E, in that order, with a poll between them — the split exists
+ * because an EEPROM read cannot happen in this ISR (it shares the unlocked
+ * I2CA transport with the record store). The 20 bytes are:
+ *   [0..1] index served   [2] absolute ring slot
+ *   [3]    fetch status: 0 ok, 1 blank, 2 corrupt (bad CRC), 3 log down
+ *   [4..19] the raw 16-byte entry, verbatim even when rejected
+ * Byte 3 matters: a torn entry is reported rather than left to be inferred
+ * from garbage. Entry layout and the event ids are in interface/ndt_log.h and
+ * Policy/ndt_config.h. STATUS_LOG_PENDING (bit 13) says there is something
+ * unread; fetching index 0 is what acknowledges it.
  *
  * ── Reading a sweep ───────────────────────────────────────────────────────
  * There is ONE record in RAM, not a table, so the `k` parameter of 0x0A and
@@ -51,8 +69,8 @@
  * ── ISR discipline ────────────────────────────────────────────────────────
  * The ISR does three things and nothing else:
  *   1. RX  : accumulate at most two parameter bytes, then either retarget the
- *            TX descriptor (a few stores) or push one event onto the state
- *            machine's queue. No clamping, no EEPROM work, no state changes.
+ *            TX descriptor (a few stores) or latch one event for the state
+ *            machine. No clamping, no EEPROM work, no state changes.
  *   2. TX  : one indexed fetch through a descriptor prepared when the stream
  *            was selected — constant time per byte, instead of a per-byte
  *            switch that re-derives source and length 200 times per envelope.
@@ -88,6 +106,11 @@ typedef struct {
     uint16_t                 summary_len;
     volatile uint16_t       *info_stream;     /**< info_len byte values      */
     uint16_t                 info_len;
+    /* const, unlike info_stream: the main loop fills this one on a 0x0D
+     * fetch (the fill reads the EEPROM, which the ISR must not do), so the
+     * ISR is a pure reader here. */
+    const volatile uint16_t *log_stream;      /**< log_len byte values       */
+    uint16_t                 log_len;
     const ndt_env_info_t    *env_info;        /**< env_count entries, i.e. 1 */
     const volatile uint16_t *env_pool;        /**< env_count x env_samples   */
     uint16_t                 env_samples;

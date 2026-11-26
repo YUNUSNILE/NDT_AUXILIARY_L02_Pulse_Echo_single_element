@@ -364,6 +364,26 @@
 #define STATUS_ACQ_DEGRADED  0x0400U   /* sample lost — time axis suspect     */
 #define STATUS_WD_RESET      0x0800U   /* last boot was a watchdog reset      */
 #define STATUS_SWEEP_ABORTED 0x1000U   /* sweep stopped before channel 7      */
+#define STATUS_LOG_PENDING   0x2000U   /* log holds an unacknowledged entry   */
+#define STATUS_CMD_IGNORED   0x4000U   /* a command was refused as busy       */
+#define STATUS_THERMAL_ACTIVE 0x8000U  /* THP asserted RIGHT NOW              */
+
+/* The word is now full: bits 0..15 are all assigned.
+ *
+ * Note the thermal pair, which exist because they answer different questions:
+ *   STATUS_THERMAL_FAULT  (bit 6)  set on entry, never cleared — "an
+ *                                  over-temperature has happened since boot"
+ *   STATUS_THERMAL_ACTIVE (bit 15) tracks the pin — "it is happening now"
+ * Bit 6 keeps its existing sticky behaviour precisely so no master that
+ * already reads it changes meaning; bit 15 is what resolves the ambiguity.
+ * Clearing bit 15 is only possible because the state machine now reports
+ * leaving the fault through the on_event hook — see ndt_sm.h.
+ *
+ * STATUS_LOG_PENDING is about unread entries, NOT about the log being
+ * healthy. A dead log is reported in the cmd 0x0E stream header instead:
+ * folding it into STATUS_EEPROM_FAIL would collide with that bit's
+ * per-sweep clear in hook_fire_begin() and make a dead log appear to
+ * recover once every sweep.                                               */
 
 #define STATUS_ALL_RAILS_OK  (STATUS_VPP_OK | STATUS_12V_OK | STATUS_7V_VFD_OK | \
                               STATUS_5V_PULSE_OK | STATUS_5V_VFD_OK)
@@ -379,9 +399,10 @@
  * which carries the 16-bit command ID that every record of that sweep is
  * stamped with. The periodic branch in step_idle() is compiled out entirely.
  *
- * Note the asymmetry in ndt_sm.c: under NDT_TRIG_PERIODIC *only*, the
- * commanded NDT_EV_TRIGGER is ignored (step_idle(), case NDT_EV_TRIGGER) —
- * periodic is exclusive, not additive. NDT_TRIG_BOTH is the setting that
+ * Note the asymmetry: under NDT_TRIG_PERIODIC *only*, a commanded sweep is
+ * ignored — periodic is exclusive, not additive. That drop happens in
+ * ndt_trigger_command() (ndt_trigger.c), which is compiled out of the post
+ * entirely, not in the state machine. NDT_TRIG_BOTH is the setting that
  * accepts both a timer tick and a master command. */
 #define NDT_TRIGGER_SOURCE       NDT_TRIG_I2C
 
@@ -446,8 +467,82 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 #define NDT_I2CB_ADDRESS         (0x21u)
 
-/* Depth of the ISR -> main-loop event queue. Power of two. Eight covers any
- * plausible burst of commands between two ndt_sm_step() calls.             */
-#define NDT_EVENT_QUEUE_DEPTH    (8u)
+/* There is no event queue depth to set. The ISR -> main-loop handoff is one
+ * flag plus one argument word per event, and a command the board cannot serve
+ * is ignored rather than buffered: TRIGGER, STORE_SAVE and STORE_LOAD are
+ * accepted only while the machine is IDLE, SET_BURST and SET_THRESHOLD are
+ * accepted in every state. ndt_sm_ignored() counts the refusals. See the
+ * header comment in ndt_sm.h before changing that policy.                  */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Diagnostic event log — the 2 KB tail of the EEPROM
+ *
+ * 128 entries of 16 bytes at 0x1F800 (pages 504..511), a ring like the record
+ * store and recovered the same way: by scanning at boot, with no on-chip
+ * superblock. The region is the slack left by 56 x 2304 = 129024 = 0x1F800;
+ * no code touched it before this log existed.
+ *
+ * RATE LIMITING IS NOT OPTIONAL HERE. NDT_THERMAL_LATCHED is 0, so the
+ * machine leaves NDT_ST_THERMAL_FAULT the moment THP releases and re-enters
+ * when it asserts again. A chattering THP line would otherwise append two
+ * entries per cycle, ~200/s, overwriting the whole ring in under a second —
+ * losing the first and only useful entry. The limits below are what stop
+ * that; interface/ndt_log.c is where they are enforced.
+ *
+ * Note same-id de-duplication does NOT solve it: THERMAL_ENTER and
+ * THERMAL_LEAVE alternate, so neither ever matches its predecessor. The
+ * coalescing is by event CLASS, not by id.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+#define NDT_LOG_ENABLED              (1)
+
+#define NDT_LOG_BASE_ADDR            (0x1F800UL)
+#define NDT_LOG_ENTRY_BYTES          (16u)
+#define NDT_LOG_ENTRIES              (128u)
+#define NDT_LOG_STREAM_LEN           (20u)
+
+/* No coalescing rewrite of a slot within this interval; repeats accumulate in
+ * RAM instead. The FIRST occurrence of an event is never deferred, so a reset
+ * inside the window loses a repeat COUNT, never the fact that it happened. */
+#define NDT_LOG_MIN_WRITE_MS         (1000u)
+
+/* A dirty pending entry is flushed after this long even with no new event, so
+ * a burst that simply stops still reaches the EEPROM. */
+#define NDT_LOG_COALESCE_MS          (10000u)
+
+/* Hard ceiling on physical page programs since reset. The last permitted
+ * write is spent on NDT_LOGEV_LOG_BUDGET, so the log says why it went quiet
+ * rather than just stopping. */
+#define NDT_LOG_MAX_WRITES_PER_BOOT  (64u)
+
+/* `repeat` is one byte on the wire. */
+#define NDT_LOG_REPEAT_MAX           (0xFFu)
+
+/* 1 = every sweep offers a summary; identical results coalesce, so a run of
+ * good sweeps costs one slot. Raise it if NDT_TRIGGER_SOURCE ever becomes
+ * periodic and the coalescing is not enough. */
+#define NDT_LOG_SWEEP_EVERY_N        (1u)
+
+/* Event ids. 0x00 and 0xFF are reserved so that neither a blank page (0xFF)
+ * nor a zeroed one can present a valid id. 0x0C..0x7F are free for new ids
+ * WITHOUT a version bump: an unknown id with a good CRC is still a
+ * well-formed entry that a master can display as "unknown".               */
+#define NDT_LOGEV_BOOT           (0x01u)
+#define NDT_LOGEV_THERMAL_ENTER  (0x02u)
+#define NDT_LOGEV_THERMAL_LEAVE  (0x03u)
+#define NDT_LOGEV_THERMAL_CYCLE  (0x04u)
+#define NDT_LOGEV_VOLTAGE_FAULT  (0x05u)
+/* 0x06 was SWEEP_ABORT. There is no such event: fire_end(true) is reached
+ * only from the thermal and voltage paths, both of which already write a more
+ * specific entry, and STATUS_SWEEP_ABORTED is set before that entry's status
+ * snapshot is taken. A separate abort event would duplicate both. */
+#define NDT_LOGEV_SWEEP_DONE     (0x07u)
+#define NDT_LOGEV_EEPROM_FAIL    (0x08u)
+#define NDT_LOGEV_CMD_IGNORED    (0x09u)
+#define NDT_LOGEV_ACQ_DEGRADED   (0x0Au)
+#define NDT_LOGEV_LOG_BUDGET     (0x0Bu)
+
+/* Sentinel for THERMAL_ENTER's detail when the fault was not caught during a
+ * sweep, so a real channel number 0..7 is never ambiguous. */
+#define NDT_LOG_CH_NONE          (0xFFu)
 
 #endif /* NDT_CONFIG_H */

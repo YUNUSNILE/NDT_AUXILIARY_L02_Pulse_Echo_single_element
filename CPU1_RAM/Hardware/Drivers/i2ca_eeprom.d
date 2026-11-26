@@ -1,7 +1,7 @@
 # FIXED
 
 Hardware/Drivers/i2ca_eeprom.obj: ../Hardware/Drivers/i2ca_eeprom.c
-Hardware/Drivers/i2ca_eeprom.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/driverlib.h
+Hardware/Drivers/i2ca_eeprom.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/driverlib.h
 Hardware/Drivers/i2ca_eeprom.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_memmap.h
 Hardware/Drivers/i2ca_eeprom.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/adc.h
 Hardware/Drivers/i2ca_eeprom.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stdbool.h
@@ -87,14 +87,14 @@ Hardware/Drivers/i2ca_eeprom.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/
 Hardware/Drivers/i2ca_eeprom.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_spi.h
 Hardware/Drivers/i2ca_eeprom.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/version.h
 Hardware/Drivers/i2ca_eeprom.obj: C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/driver_inclusive_terminology_mapping.h
-Hardware/Drivers/i2ca_eeprom.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/device.h
+Hardware/Drivers/i2ca_eeprom.obj: C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/device.h
 Hardware/Drivers/i2ca_eeprom.obj: C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stddef.h
 Hardware/Drivers/i2ca_eeprom.obj: ../Hardware/Drivers/m24m01e.h
 Hardware/Drivers/i2ca_eeprom.obj: ../Hardware/Drivers/i2ca_eeprom.h
 
 ../Hardware/Drivers/i2ca_eeprom.c:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/driverlib.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/driverlib.h:
 
 C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/inc/hw_memmap.h:
 
@@ -266,7 +266,7 @@ C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/version.h:
 
 C:/ti/C2000Ware_26_01_00_00/driverlib/f28002x/driverlib/driver_inclusive_terminology_mapping.h:
 
-C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_1511/Hardware/Platform/device/device.h:
+C:/Users/ahmad/workspace_ccstheia/NDT_AUXILIARY_L02_Pulse_Echo_single_element_2711/Hardware/Platform/device/device.h:
 
 C:/ti/ti-cgt-c2000_22.6.0.LTS/include/stddef.h:
 

@@ -21,19 +21,25 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "interface/ndt_store.h"
+#include "interface/ndt_log.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 /**
- * @brief Bind the transport, probe the device, and initialise the store.
+ * @brief Bind the transport, probe the device, initialise the store AND log.
  *
- * @return false if the chip is absent or the store would not initialise.
+ * @return false if the chip is absent, or either the store or the log would
+ *         not initialise. Both scans are attempted regardless: a store whose
+ *         directory scan failed must not cost us the log, which is exactly
+ *         what is worth reading when the store is misbehaving.
  *
  * @note A missing EEPROM must not brick the scanner: the caller is expected
  *       to raise STATUS_EEPROM_FAIL and carry on. Sweeps still run and the
  *       last record is still readable from RAM — only persistence is lost.
+ * @note Blocking, ~102 ms (the store's ~44 ms directory scan plus the log's
+ *       ~58 ms). Call before the watchdog is armed, as today's bring-up does.
  */
 bool ndt_nvm_init(void);
 
@@ -44,6 +50,25 @@ bool ndt_nvm_init(void);
  * device return an error rather than misbehaving.
  */
 ndt_store_t *ndt_nvm_store(void);
+
+/**
+ * @brief The diagnostic event log on the same device.
+ *
+ * The port composes TWO application objects over one chip: the record store
+ * (format in ndt_store.c) and the event log (format in ndt_log.c). Both bind
+ * to the same m24m01e_t, which stays private to the adapter — do not reach
+ * for a device handle through either object.
+ *
+ * Valid whether or not ndt_nvm_init() succeeded; log calls on a failed device
+ * return an error rather than touching the bus.
+ *
+ * @warning Both objects drive ONE unlocked device from one context, and
+ *          m24m01e_write() puts a 258-word frame on a 512-word stack for any
+ *          payload size. Never call an ndt_log_* function from inside an
+ *          ndt_store_* call. (hook_save_channel() is safe: it logs after the
+ *          save has returned.)
+ */
+ndt_log_t *ndt_nvm_log(void);
 
 #ifdef __cplusplus
 }

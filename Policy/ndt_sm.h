@@ -5,13 +5,32 @@
  * Ownership rules that make this safe:
  *
  *   - The state variable lives inside ndt_sm.c and is written by exactly one
- *     context: whoever calls ndt_sm_step() (the main loop). No ISR touches it.
- *   - Interrupts influence the machine only by posting events into a
- *     lock-free ring: ndt_sm_post() is the ISR-side entry point and is the
- *     ONLY producer. The step function is the only consumer.
+ *     context: whoever calls ndt_sm_step() (the main loop). An ISR only reads
+ *     it, through ndt_sm_post().
+ *   - Interrupts influence the machine only by latching a request:
+ *     ndt_sm_post() is the ISR-side entry point and is the ONLY producer. The
+ *     step function is the only consumer.
  *   - Everything that touches a register is reached through ndt_sm_hooks_t,
- *     supplied by main.c. The state machine therefore compiles and reasons
+ *     supplied by main.c. Hooks are called from ndt_sm_step() only, never
+ *     from ndt_sm_post(). The state machine therefore compiles and reasons
  *     without driverlib.
+ *
+ * ── Requests are ignored when the board is busy, never queued ─────────────
+ * There is no event queue. Each event is one flag plus one argument word, and
+ * the board either can serve it now or does not serve it at all:
+ *
+ *   - TRIGGER, STORE_SAVE, STORE_LOAD and LOG_READ need the pulser or the
+ *     EEPROM, so they are accepted only while the machine is IDLE. One that
+ *     arrives during a sweep or a fault is discarded and counted by
+ *     ndt_sm_ignored(), which also raises STATUS_CMD_IGNORED for the sweep.
+ *     A master that wants a sweep during a sweep must poll and retry.
+ *   - SET_BURST and SET_THRESHOLD touch no such precondition, so they are
+ *     applied in every state, at the top of the next ndt_sm_step().
+ *
+ * A repeat of the SAME event before it is consumed keeps the newer argument;
+ * different events never displace one another. The consumer clears a flag
+ * before acting on it, so a re-post that lands inside a hook call survives —
+ * that is what keeps the handoff free of a critical section.
  *
  * Consequence for reconfiguration: this file contains no trigger policy at
  * all. A commanded sweep arrives as NDT_EV_TRIGGER from the ISR; an
@@ -62,8 +81,19 @@ typedef enum {
     NDT_EV_STORE_LOAD,     /**< Load a record by slot (arg = slot)           */
     NDT_EV_SET_BURST,      /**< Change burst length   (arg = cycles, raw)    */
     NDT_EV_SET_THRESHOLD,  /**< Change PPB trip level (arg = counts, raw)    */
-    NDT_EV_CLEAR_FAULT     /**< Attempt to leave a latched fault state       */
+    NDT_EV_LOG_READ,       /**< Fetch one log entry   (arg = index, 0=newest)*/
+    NDT_EV_COUNT           /**< Sentinel: sizes the pending-request table    */
 } ndt_event_id_t;
+
+/* NDT_EV_CLEAR_FAULT was removed here rather than left dead. Nothing posted
+ * it, nothing consumed it, and no I2CB opcode mapped to it — but it was
+ * classified as an ACTION, so anything that ever did post it would have been
+ * swept up by discard_actions() and counted in ndt_sm_ignored(). That is
+ * harmless while nobody can see the count; it stops being harmless now that
+ * STATUS_CMD_IGNORED puts the count on the wire, because bit 14 would fire
+ * for a command no master sent. Re-add it when something actually posts it.
+ * There is no latched state to clear today in any case: NDT_THERMAL_LATCHED
+ * is 0, so the thermal state self-clears when THP releases. */
 
 /* ── Hooks: everything the machine needs from the board ──────────────────── */
 typedef struct {
@@ -75,8 +105,8 @@ typedef struct {
 
     /** True when an un-commanded sweep is due (periodic schedule, button,
      *  …). Polled in IDLE only, main-loop context, so an implementation may
-     *  NOT post into the event queue — that would break the single-producer
-     *  rule above. Sets @p cmd_id to the ID the sweep's records carry.
+     *  NOT call ndt_sm_post() — that would break the single-producer rule
+     *  above. Sets @p cmd_id to the ID the sweep's records carry.
      *  NULL when the build has no such source. */
     bool (*trigger_due)(uint16_t *cmd_id);
 
@@ -110,6 +140,28 @@ typedef struct {
     /** Called at NDT_THERMAL_BLINK_MS intervals while in the thermal state. */
     void (*thermal_blink)(void);
 
+    /** Record one notable event in the diagnostic log.
+     *
+     * Called from ndt_sm_step() only, and ONLY AFTER the safety hook for that
+     * transition has returned AND the state variable has been written. The
+     * implementation may block for ~5 ms (up to ~32 ms if the device NACKs),
+     * so it must never sit between a fault being detected and HV coming down.
+     *
+     * That ordering is the whole reason this is a separate hook rather than a
+     * line inside on_thermal_enter(): here it is a property of the control
+     * flow, which a later edit cannot quietly reorder.
+     *
+     * @p event is an NDT_LOGEV_* id from ndt_config.h; @p detail is
+     * event-specific and may be 0. NULL when the build keeps no log. */
+    void (*on_event)(uint16_t event, uint16_t detail);
+
+    /** Serve one log-entry fetch into the board's log stream. Blocking, ~1 ms.
+     *  Called from step_idle() with the machine parked in NDT_ST_STORE_OP,
+     *  exactly as store_load is — an EEPROM read cannot happen in the I2CB
+     *  ISR, which shares this unlocked transport with the record store.
+     *  @p index is 0 for the newest entry. NULL when the build keeps no log. */
+    void (*log_read)(uint16_t index);
+
     /** Blocking EEPROM save of the current sweep / load of one slot. */
     void (*store_save)(uint16_t cmd_id);
     void (*store_load)(uint16_t slot);
@@ -125,16 +177,23 @@ typedef struct {
 
 /**
  * @brief Bind hooks and reset the machine to NDT_ST_IDLE.
- * @note  Call before interrupts are enabled: the event queue must be empty
- *        before the first producer can run.
+ * @note  Call before interrupts are enabled: the pending-request table must
+ *        be clear before the first producer can run.
  */
 void ndt_sm_init(const ndt_sm_hooks_t *hooks);
 
 /**
- * @brief Post an event. ISR-safe, non-blocking, never spins.
- * @return false if the queue was full and the event was dropped.
+ * @brief Post an event. ISR-safe, non-blocking, never spins, calls no hook.
+ *
+ * SET_BURST and SET_THRESHOLD are always accepted and take effect at the top
+ * of the next ndt_sm_step(), whatever state the machine is in. TRIGGER,
+ * STORE_SAVE, STORE_LOAD and LOG_READ are accepted only while IDLE.
+ *
+ * @return false if the event was ignored because the board was busy; the
+ *         caller has nothing to retry with, so the count is read back later
+ *         through ndt_sm_ignored() instead.
  * @warning Single-producer only. Post from interrupt context; the main loop
- *          must not post, or the lock-free ring loses its guarantee.
+ *          must not post, or the flag handoff loses its guarantee.
  */
 bool ndt_sm_post(ndt_event_id_t id, uint16_t arg);
 
@@ -150,8 +209,9 @@ bool ndt_sm_is_idle(void);
 /** @brief Channel the sweep is on, 0..NDT_CH_COUNT. Diagnostic. */
 uint16_t ndt_sm_fire_channel(void);
 
-/** @brief Count of events dropped because the queue was full (diagnostic). */
-uint16_t ndt_sm_dropped(void);
+/** @brief Count of events ignored because the board was not IDLE when they
+ *         arrived (diagnostic). Config events are never counted here. */
+uint16_t ndt_sm_ignored(void);
 
 #ifdef __cplusplus
 }

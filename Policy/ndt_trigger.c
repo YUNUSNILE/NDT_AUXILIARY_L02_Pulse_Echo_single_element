@@ -1,5 +1,3 @@
-/* Trigger arbitration — the only file that branches on NDT_TRIGGER_SOURCE. */
-
 #include <stddef.h>
 #include "ndt_trigger.h"
 #include "ndt_sm.h"
@@ -40,14 +38,11 @@ bool ndt_trigger_due(uint16_t *cmd_id)
 
     now = s_millis();
 
-    /* wrap-safe across the 32-bit millisecond rollover */
     if ((uint32_t)(now - s_lastTrigMs) < NDT_TRIG_PERIOD_MS) { return false; }
 
-    /* stamped before the shots run: the period is between sweep STARTS */
 #if (NDT_TRIG_SKIP_MISSED != 0)
     s_lastTrigMs = now;
 #else
-    /* advance by whole periods, so an overrun of several terminates here */
     do {
         s_lastTrigMs += NDT_TRIG_PERIOD_MS;
     } while ((uint32_t)(now - s_lastTrigMs) >= NDT_TRIG_PERIOD_MS);
@@ -64,7 +59,6 @@ bool ndt_trigger_due(uint16_t *cmd_id)
 void ndt_trigger_command(uint16_t cmd_id)
 {
 #if TRIG_ACCEPTS_COMMAND
-    /* called from the I2CB ISR; a full queue drops rather than blocks */
     (void)ndt_sm_post(NDT_EV_TRIGGER, cmd_id);
 #else
     (void)cmd_id;
